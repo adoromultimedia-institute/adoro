@@ -10,9 +10,11 @@ export type KnowledgeEntry = {
 };
 
 export const ASSISTANT_META = {
-  name: "Adoro AI",
-  tagline: "Your free Adoro course & admissions guide",
+  name: "Annette",
+  tagline: "Adoro’s AI voice & chat guide",
   institute: "Adoro Institute & College of Multimedia",
+  voiceId: "annette",
+  voiceIntroSrc: "/ai-assistant/voices/annette-intro.mp3",
 } as const;
 
 export const KNOWLEDGE: KnowledgeEntry[] = [

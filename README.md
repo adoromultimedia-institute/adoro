@@ -21,9 +21,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Every mirrored page loads a free, internal **Adoro AI** widget (bottom-right):
 
-- Text chat backed by `/api/assistant` and an on-site knowledge base (no paid AI API)
-- Voice input via the browser Web Speech API; spoken replies via Speech Synthesis
-- Works offline from your Next.js process — free forever for this clone
+- Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — no paid AI API
+- **Annette** voice agent: branded intro MP3 + female Web Speech TTS/STT with barge-in
+- Responsive floating widget on mobile and desktop — free forever for this clone
 
 ## Re-mirror from production
 
