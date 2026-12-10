@@ -17,6 +17,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Adoro AI (chat + voice)
+
+Every mirrored page loads a free, internal **Adoro AI** widget (bottom-right):
+
+- Text chat backed by `/api/assistant` and an on-site knowledge base (no paid AI API)
+- Voice input via the browser Web Speech API; spoken replies via Speech Synthesis
+- Works offline from your Next.js process — free forever for this clone
+
 ## Re-mirror from production
 
 ```bash

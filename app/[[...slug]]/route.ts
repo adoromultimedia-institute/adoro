@@ -1,3 +1,4 @@
+import { injectAssistant } from "@/lib/assistant/inject";
 import { readSiteHtml } from "@/lib/site-html";
 
 type RouteContext = {
@@ -21,7 +22,7 @@ export async function GET(_request: Request, context: RouteContext) {
     });
   }
 
-  return new Response(html, {
+  return new Response(injectAssistant(html), {
     status: 200,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
