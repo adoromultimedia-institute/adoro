@@ -1,0 +1,478 @@
+/* Shared institute + college design tokens. Keep this after the legacy themes.
+   Deliberately target text elements, never icon glyphs or slider positioning. */
+@font-face {
+  font-family: 'Adoro Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/external/650dac2664ae60a7.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Adoro Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/external/5a87f4b8748eb300.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Adoro Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/external/22d43f06832a07ed.ttf') format('truetype');
+}
+:root {
+  --adoro-font: 'Adoro Sans', Arial, sans-serif;
+  --adoro-ink: #202c45;
+  --adoro-copy: #374151;
+  --adoro-muted: #596579;
+  --adoro-red: #c61920;
+  --adoro-red-hover: #a31319;
+  --adoro-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --adoro-small: clamp(.875rem, .85rem + .12vw, 1rem);
+  --adoro-h1: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --adoro-h2: clamp(1.625rem, 1.2rem + 1.7vw, 2.75rem);
+  --adoro-h3: clamp(1.375rem, 1.15rem + .9vw, 2rem);
+  --adoro-h4: clamp(1.125rem, 1rem + .5vw, 1.5rem);
+  --adoro-paper: #f2f5f9;
+  --adoro-panel: rgba(255, 255, 255, .72);
+  --adoro-line: rgba(34, 52, 84, .14);
+  --adoro-shadow-raised: 12px 12px 24px rgba(29, 47, 79, .12), -8px -8px 20px rgba(255,255,255,.72);
+  --adoro-shadow-pressed: inset 4px 4px 9px rgba(29, 47, 79, .13), inset -4px -4px 9px rgba(255,255,255,.72);
+}
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: var(--adoro-font) !important;
+  font-size: var(--adoro-body) !important;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--adoro-copy);
+  background:
+    radial-gradient(circle at 2% 9%, rgba(219, 232, 250, .72), transparent 22rem),
+    radial-gradient(circle at 96% 35%, rgba(255, 224, 224, .56), transparent 27rem),
+    var(--adoro-paper);
+}
+body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--adoro-font) !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  line-height: 1.25 !important;
+  letter-spacing: -.015em;
+  color: var(--adoro-ink);
+  overflow-wrap: break-word;
+}
+body h1 { font-size: var(--adoro-h1) !important; }
+body h2 { font-size: var(--adoro-h2) !important; }
+body h3 { font-size: var(--adoro-h3) !important; }
+body h4 { font-size: var(--adoro-h4) !important; }
+body h5 { font-size: var(--adoro-body) !important; }
+body h6 { font-size: var(--adoro-small) !important; }
+body :is(p, li, dt, dd, label, blockquote, td, th) {
+  font-family: var(--adoro-font) !important;
+  font-size: inherit;
+  line-height: 1.7;
+}
+body p { font-size: var(--adoro-body) !important; }
+body :is(h1, h2, h3, h4, h5, h6) :is(span, b, strong, a) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit;
+}
+body a { color: var(--adoro-red); }
+body a:hover, body a:focus-visible { color: var(--adoro-red-hover); }
+body :is(.text-theme-colored, .text-theme-color-2, .text-primary),
+body :is(h1, h2, h3, h4, h5, h6)[style*="color:red"],
+body :is(h1, h2, h3, h4, h5, h6)[style*="color: red"] {
+  color: var(--adoro-red) !important;
+}
+body :is(.text-muted, .text-gray, .text-gray-darkgray) { color: var(--adoro-muted) !important; }
+body :is(.bg-theme-colored, .bg-dark) { color: #fff; }
+body :is(.bg-theme-colored, .bg-dark) :is(h1, h2, h3, h4, h5, h6, p, a),
+body .text-white { color: #fff !important; }
+body :is(input, select, textarea, button, .btn) {
+  font-family: var(--adoro-font) !important;
+  font-size: 1rem !important;
+  line-height: 1.5;
+}
+body :is(input, select, textarea) { max-width: 100%; }
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select) {
+  min-height: 44px;
+}
+body :is(textarea, input, select).form-control { height: auto; padding: .65em .85em; color: var(--adoro-copy); }
+body :is(.btn-theme-colored, .btn-theme-color-2, .btn-primary, .contact-form-button-submit) {
+  background-color: var(--adoro-red) !important;
+  border-color: var(--adoro-red) !important;
+  color: #fff !important;
+}
+body :is(.btn-theme-colored, .btn-theme-color-2, .btn-primary, .contact-form-button-submit):hover {
+  background-color: var(--adoro-red-hover) !important;
+  border-color: var(--adoro-red-hover) !important;
+}
+body :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #b86b00;
+  outline-offset: 3px;
+}
+#header.adoro-header, #footer.adoro-footer { font-family: var(--adoro-font); font-size: var(--adoro-small); }
+#header .adoro-header-name a { font-family: var(--adoro-font); }
+#header :is(.adoro-header-menu a, .adoro-header-about summary, .adoro-header-toggle) {
+  font-family: var(--adoro-font);
+  font-size: var(--adoro-small);
+}
+#header :is(.adoro-header-top a, .adoro-header-contact > span, .adoro-header-hours > span, .adoro-header-hours strong) {
+  font-size: .875rem;
+}
+#header .adoro-header-name a { color: var(--adoro-red); }
+#header .adoro-header-top,
+#header :is(.adoro-header-menu a:hover, .adoro-header-about summary:hover, .adoro-header-menu a[aria-current='page']),
+#footer .adoro-footer-enquiry { background-color: var(--adoro-red); }
+#header .adoro-header-nav { border-bottom-color: var(--adoro-red); }
+#footer h2 { font-size: var(--adoro-h4) !important; color: #fff; border-bottom-color: var(--adoro-red); }
+#footer p, #footer dt { font-size: var(--adoro-small) !important; }
+#footer .adoro-footer-bottom-inner { font-size: .875rem; }
+/* Legacy utility classes should follow the same scale at every breakpoint. */
+body :not(h1, h2, h3, h4, h5, h6):is(.font-16, .font-18, .font-20) { font-size: var(--adoro-body) !important; }
+body :not(h1, h2, h3, h4, h5, h6):is(.font-24, .font-28, .font-30, .font-32) { font-size: var(--adoro-h3) !important; }
+body :not(h1, h2, h3, h4, h5, h6):is(.font-36, .font-40, .font-42, .font-48) { font-size: var(--adoro-h2) !important; }
+body :not(h1, h2, h3, h4, h5, h6):is(.font-54, .font-60, .font-64, .font-72) { font-size: var(--adoro-h1) !important; }
+@media (max-width: 767px) {
+  body :is(p, li, td, th, a) { overflow-wrap: break-word; }
+  #header .adoro-header-menu a, #header .adoro-header-about summary { min-height: 44px; }
+}
+
+/* Courses page: consistent card rows without Bootstrap float wrapping. */
+.master-courses { background-color: var(--adoro-red); }
+.master-courses #master-courses-title {
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  padding: 0 15px;
+  color: #fff;
+  text-align: center;
+}
+.master-courses-list { padding: 0 15px; }
+.master-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+.master-course-card { min-width: 0; display: flex; }
+.master-course-card .service-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.master-course-card .thumb { flex: none; }
+.master-course-card .thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0;
+}
+.master-course-card .content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px !important;
+}
+.master-course-card h4 { margin-top: 0; padding-bottom: 16px; }
+.master-course-card p { margin: 0 0 20px; text-align: left; }
+.master-course-card .btn { margin-top: auto !important; white-space: normal; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .master-courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .master-courses-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .master-course-card .content { padding: 20px !important; }
+}
+
+/* Blog listing and responsive editorial photography. */
+.latest-blogs { padding: clamp(36px, 6vw, 80px) 0; background: #f4f6f9; }
+.latest-blogs > .container { padding-top: 0; padding-bottom: 0; }
+.blog-intro { max-width: 800px; margin: 0 auto 40px; text-align: center; }
+.blog-intro h1 { margin: 12px 0 20px; }
+.blog-category { color: var(--adoro-red); font-size: .875rem; font-weight: 700; letter-spacing: .06em; }
+.latest-blogs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.latest-blogs .blog-card { min-width: 0; border: 1px solid #dce2ea; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 6px 24px #202c450a; }
+.latest-blogs .blog-card > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.blog-card-body { padding: 26px; }
+.latest-blogs .blog-card h3 { margin: 12px 0 18px; font-size: var(--adoro-h4) !important; }
+.latest-blogs .blog-card p { margin: 0 0 22px; }
+.blog-article { margin-top: 24px; border-top: 1px solid #dce2ea; padding-top: 16px; }
+.blog-article summary { padding: 10px 0; color: var(--adoro-red); font-weight: 700; cursor: pointer; }
+.blog-article-content { padding-top: 14px; }
+.latest-blogs .blog-article-content h4 { font-size: 1.125rem !important; margin: 20px 0 12px; }
+.blog-article-content .btn { white-space: normal; text-align: left; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .latest-blogs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .latest-blogs-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .blog-card-body { padding: 22px; }
+}
+
+/* Full blog pages use ordinary static URLs and a readable article measure. */
+.latest-blogs .blog-card > a { display: block; }
+.latest-blogs .blog-card > a img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
+.latest-blogs .blog-card h3 a { color: var(--adoro-ink); }
+.latest-blogs .blog-card h3 a:hover { color: var(--adoro-red); }
+.blog-detail { padding: 32px 0 64px; background: #f4f6f9; }
+.blog-detail > .container { max-width: 960px; padding-top: 0; padding-bottom: 0; }
+.blog-breadcrumbs { margin-bottom: 28px; font-size: var(--adoro-small); }
+.blog-detail-article { padding: clamp(20px, 4vw, 48px); background: #fff; border: 1px solid #dce2ea; border-radius: 12px; }
+.blog-detail-article h1 { margin: 12px 0 24px; }
+.blog-detail-intro { color: var(--adoro-copy); }
+.blog-byline { color: var(--adoro-muted); font-size: var(--adoro-small) !important; margin: 20px 0; }
+.blog-detail-article > img { display: block; width: 100%; height: auto; border-radius: 8px; margin: 24px 0 36px; }
+.blog-detail-content h2 { font-size: var(--adoro-h3) !important; margin: 32px 0 16px; }
+.blog-detail-content p { margin-bottom: 24px; }
+.blog-detail-content .btn { white-space: normal; }
+.blog-related { padding: 32px 0 0; }
+.blog-related h2 { font-size: var(--adoro-h3) !important; }
+.blog-related li { margin-bottom: 12px; }
+
+/* Photograph crops stay consistent; article images preserve the full composition. */
+.latest-blogs-grid { align-items: stretch; }
+.latest-blogs .blog-card { display: flex; flex-direction: column; }
+.latest-blogs .blog-card > a { overflow: hidden; flex-shrink: 0; }
+.latest-blogs .blog-card > a img { object-fit: cover; aspect-ratio: 8 / 5; }
+.latest-blogs .blog-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.latest-blogs .blog-read-more { margin-top: auto; white-space: normal; }
+.blog-detail-article > img { max-width: 100%; object-fit: contain; }
+
+/* 2026 tactile glass layer: shared visual language across legacy page layouts. */
+body { overflow-x: hidden; }
+body :is(.bg-lighter, .bg-lighter1, .bg-light) { background-color: transparent !important; }
+body section:not(.divider), body .section-content { position: relative; }
+body section:not(.divider) { border-radius: 28px; }
+body .container { position: relative; }
+body .section-title :is(h1, h2, h3) { text-shadow: 0 1px #fff; }
+body :is(.service-block, .schedule-box, .course-item, .event, .team-member, .testimonial, .widget, .blog-card, .blog-detail-article, .well) {
+  border: 1px solid var(--adoro-line) !important;
+  border-radius: 18px !important;
+  background: var(--adoro-panel) !important;
+  box-shadow: var(--adoro-shadow-raised);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+body :is(.service-block, .course-item, .blog-card) { overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+body :is(.service-block, .course-item, .blog-card):hover { transform: translateY(-5px); box-shadow: 16px 16px 30px rgba(29,47,79,.14), -8px -8px 18px #fff; }
+body :is(.service-block, .course-item) .content { background: transparent !important; }
+body :is(.service-block, .course-item) .thumb img { border-radius: 16px 16px 0 0; }
+body :is(.btn, button[type="submit"], input[type="submit"]) { border-radius: 12px !important; box-shadow: 0 7px 14px rgba(169, 27, 38, .22), inset 0 1px rgba(255,255,255,.38); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+body :is(.btn, button[type="submit"], input[type="submit"]):hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 10px 18px rgba(169,27,38,.27), inset 0 1px rgba(255,255,255,.4); }
+body :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { border: 1px solid #c9d4e3 !important; border-radius: 12px !important; background: rgba(255,255,255,.83) !important; box-shadow: inset 2px 2px 5px rgba(44,58,83,.08), inset -2px -2px 4px #fff; }
+body :is(input:not([type=checkbox]):not([type=radio]), select, textarea):focus { border-color: #d62b38 !important; box-shadow: 0 0 0 4px rgba(214,43,56,.13), inset 2px 2px 5px rgba(44,58,83,.05) !important; }
+body table { overflow: hidden; border: 1px solid var(--adoro-line); border-radius: 14px; background: rgba(255,255,255,.66); box-shadow: var(--adoro-shadow-raised); }
+body :is(th, .table > thead > tr > th) { background: #172846 !important; color: #fff; }
+body :is(.owl-carousel .owl-nav button, .owl-theme .owl-dots .owl-dot span) { border-radius: 999px !important; }
+/* Ensure the shared glass components remain authoritative after legacy styles. */
+#header .adoro-header-top { background: linear-gradient(105deg,#172746,#263d67 55%,#1c2d50); }
+#header .adoro-header-nav { border-bottom-color: #263b62; }
+#header .adoro-header-name a { color: #17233d; }
+#header .adoro-header-name .adoro-header-institute { color: #d62b38; }
+#header :is(.adoro-header-menu a:hover, .adoro-header-about summary:hover, .adoro-header-menu a[aria-current='page']) { background: #ffffff18; }
+#footer.adoro-footer { background: radial-gradient(circle at 8% 0%,#334b79 0,transparent 32%),radial-gradient(circle at 91% 100%,#4c263c 0,transparent 29%),linear-gradient(135deg,#111b36,#172847 60%,#19213c); }
+#footer .adoro-footer-enquiry { background: linear-gradient(135deg,#d53847,#b91f31); }
+@media (max-width: 767px) {
+  body section:not(.divider) { border-radius: 18px; }
+  body :is(.service-block, .schedule-box, .course-item, .event, .team-member, .testimonial, .widget, .blog-card, .blog-detail-article, .well) { border-radius: 14px !important; }
+}
+
+/* Fluid content measure across phones, laptops and ultrawide displays. */
+body .container { width: min(100% - clamp(32px, 5vw, 96px), 1440px); max-width: 1440px; margin-inline: auto; padding-inline: 0; }
+body .container-fluid { max-width: 100%; }
+body :is(img, video, iframe) { max-width: 100%; }
+body .row > [class*="col-"] { min-width: 0; }
+body .hero-video-link { width: 100%; overflow: hidden; background: #101a35; }
+body .hero-video { display: block; width: 100%; height: min(56.25vw, 70vh, 760px); min-height: 280px; object-fit: contain; background: #101a35; }
+@media (min-width: 1600px) {
+  body .container { width: min(calc(100% - 96px), 1920px); max-width: 1920px; }
+  body .blog-detail > .container { width: min(calc(100% - 96px), 960px); max-width: 960px; }
+}
+@media (max-width: 767px) {
+  body .container { width: calc(100% - 32px); }
+  body .hero-video { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  body :is(.btn, button[type="submit"]) { max-width: 100%; white-space: normal; }
+}
+@media (max-width: 360px) {
+  body .container { width: calc(100% - 24px); }
+}
+
+/* Final tactile-glass system. This stays last so it intentionally restyles
+   the historical Bootstrap components without requiring markup changes. */
+:root { --adoro-font:'Open Sans',Arial,sans-serif; --adoro-paper:#edf3fb; --adoro-panel:rgba(255,255,255,.66); --adoro-ink:#142038; --adoro-ink-mid:#1e3154; --adoro-copy:#4a5970; --adoro-red:#c51f29; --adoro-red-bright:#e02834; --adoro-red-hover:#9e1520; --adoro-gold:#f5b963; --adoro-line:rgba(255,255,255,.76); --adoro-shadow-raised:10px 12px 25px rgba(42,62,97,.14),-7px -7px 18px rgba(255,255,255,.76); --adoro-btn-ease:cubic-bezier(.22,1,.36,1); }
+body { background:radial-gradient(circle at 5% 8%,rgba(206,223,246,.92),transparent 28rem),radial-gradient(circle at 96% 32%,rgba(255,218,224,.7),transparent 31rem),linear-gradient(135deg,#eff4fb,#e8eef8 52%,#f7eff3); }
+body :is(h1,h2,h3,h4,h5,h6) { font-family:var(--adoro-font) !important; font-weight:800 !important; color:var(--adoro-ink); letter-spacing:.01em; }
+body section:not(.divider) { border:1px solid rgba(255,255,255,.4); border-radius:28px; }
+body :is(.service-block,.schedule-box,.course-item,.event,.team-member,.testimonial,.widget,.blog-card,.blog-detail-article,.well,.panel,.thumbnail) { border:1px solid var(--adoro-line) !important; border-radius:19px !important; background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(245,249,255,.53)) !important; box-shadow:inset 1px 1px rgba(255,255,255,.9),var(--adoro-shadow-raised) !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+body :is(.service-block,.course-item,.blog-card,.team-member,.event) { overflow:hidden; transition:transform .24s ease,box-shadow .24s ease; }
+body :is(.service-block,.course-item,.blog-card,.team-member,.event):hover { transform:translateY(-5px); box-shadow:inset 1px 1px #fff,15px 17px 30px rgba(42,62,97,.16),-7px -7px 18px #fff !important; }
+body :is(.bg-theme-colored,.bg-dark) { border-radius:22px; box-shadow:inset 1px 1px rgba(255,255,255,.14),0 15px 30px rgba(18,33,61,.16); }
+body .divider { overflow:hidden; }
+@media (max-width:767px) { body section:not(.divider) { border-radius:19px; } body :is(.service-block,.schedule-box,.course-item,.event,.team-member,.testimonial,.widget,.blog-card,.blog-detail-article,.well,.panel,.thumbnail) { border-radius:15px !important; } }
+@media (prefers-reduced-motion:reduce) { body :is(.service-block,.course-item,.blog-card,.team-member,.event,.btn,button,input) { transition:none !important; } }
+
+/* Unified Adoro Brand Button System (Primary Red + Deep Navy, Animated & Responsive). */
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], input[type="submit"], .blog-related > a[href="/blog.php"]) {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  width: auto;
+  min-width: 9.5em;
+  min-height: 48px;
+  height: auto;
+  max-width: 100%;
+  padding: .78em 1.55em;
+  overflow: hidden;
+  border-radius: 999px !important;
+  font-family: inherit !important;
+  font-size: clamp(.92rem, .88rem + .16vw, 1rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: .02em;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: normal;
+  cursor: pointer;
+  transition: transform .28s var(--adoro-btn-ease), box-shadow .28s var(--adoro-btn-ease), color .28s ease, border-color .28s ease, background-position .42s var(--adoro-btn-ease) !important;
+}
+
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .42s var(--adoro-btn-ease);
+}
+
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"])::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  z-index: -1;
+  width: 48%;
+  height: 140%;
+  background: linear-gradient(110deg, transparent 10%, rgba(255, 255, 255, .32) 50%, transparent 90%);
+  transform: translateX(-120%) skewX(-20deg);
+  transition: transform .65s var(--adoro-btn-ease);
+  pointer-events: none;
+}
+
+/* Primary filled brand red buttons (including blog CTAs & submit buttons). */
+body :is(.btn, .btn-theme-colored, .btn-theme-color-2, .btn-primary, .contact-form-button-submit, button[type="submit"], input[type="submit"]):not(.btn-default):not(.ai-btn--outline):not(.ai-btn--glass):not(.al-btn--outline):not(.al-btn--glass) {
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  background: linear-gradient(135deg, var(--adoro-red-bright) 0%, var(--adoro-red) 55%, var(--adoro-red-hover) 100%) !important;
+  background-size: 180% 100% !important;
+  background-position: 0% 50%;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(20, 32, 56, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 10px 24px rgba(197, 31, 41, .28) !important;
+}
+
+body :is(.btn, .btn-theme-colored, .btn-theme-color-2, .btn-primary, .contact-form-button-submit, button[type="submit"]):not(.btn-default):not(.ai-btn--outline):not(.ai-btn--glass):not(.al-btn--outline):not(.al-btn--glass)::before {
+  background: linear-gradient(125deg, var(--adoro-ink) 0%, #8e131d 55%, var(--adoro-red) 100%);
+}
+
+body :is(.btn, .btn-theme-colored, .btn-theme-color-2, .btn-primary, .contact-form-button-submit, button[type="submit"], input[type="submit"]):not(.btn-default):not(.ai-btn--outline):not(.ai-btn--glass):not(.al-btn--outline):not(.al-btn--glass):hover,
+body :is(.btn, .btn-theme-colored, .btn-theme-color-2, .btn-primary, .contact-form-button-submit, button[type="submit"], input[type="submit"]):not(.btn-default):not(.ai-btn--outline):not(.ai-btn--glass):not(.al-btn--outline):not(.al-btn--glass):focus-visible {
+  background-position: 100% 50%;
+  border-color: rgba(255, 255, 255, .44) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  filter: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 14px 28px rgba(197, 31, 41, .36), 0 4px 12px rgba(20, 32, 56, .2) !important;
+}
+
+/* Outline brand CTA (used on blog back-to-index link & .btn-default). */
+body :is(.btn-default, .blog-related > a[href="/blog.php"]) {
+  margin-top: 10px;
+  border: 1.5px solid rgba(197, 31, 41, .38) !important;
+  background: rgba(255, 255, 255, .94) !important;
+  color: var(--adoro-red) !important;
+  text-shadow: none;
+  box-shadow: 0 8px 18px rgba(20, 32, 56, .08) !important;
+}
+
+body :is(.btn-default, .blog-related > a[href="/blog.php"])::before {
+  background: linear-gradient(135deg, var(--adoro-red-bright) 0%, var(--adoro-red) 55%, var(--adoro-red-hover) 100%);
+}
+
+body :is(.btn-default, .blog-related > a[href="/blog.php"]):hover,
+body :is(.btn-default, .blog-related > a[href="/blog.php"]):focus-visible {
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(197, 31, 41, .28) !important;
+}
+
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"]):hover::before,
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"]):focus-visible::before {
+  transform: scaleX(1);
+}
+
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"]):hover::after,
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"]):focus-visible::after {
+  transform: translateX(360%) skewX(-20deg);
+}
+
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], input[type="submit"], .blog-related > a[href="/blog.php"]):active {
+  transform: translateY(1px) scale(.985);
+  box-shadow: inset 3px 3px 8px rgba(20, 32, 56, .25) !important;
+}
+
+body :is(.ai-btn, .al-btn, .btn, button[type="submit"], input[type="submit"], .blog-related > a[href="/blog.php"]):focus-visible {
+  outline: 3px solid var(--adoro-gold);
+  outline-offset: 3px;
+}
+
+/* Blog cards & article spacing for CTA buttons. */
+.latest-blogs .blog-read-more {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.blog-detail-content .btn {
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  body :is(.ai-btn, .al-btn, .btn, button[type="submit"], input[type="submit"], .blog-related > a[href="/blog.php"]) {
+    min-width: 0;
+    padding: .75em 1.3em;
+    font-size: .95rem !important;
+  }
+
+  .latest-blogs .blog-read-more,
+  .blog-detail-content .btn,
+  .blog-related > a[href="/blog.php"],
+  .master-course-card .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  body :is(.ai-btn, .al-btn, .btn, button[type="submit"], input[type="submit"], .blog-related > a[href="/blog.php"]) {
+    padding: .72em 1.05em;
+    font-size: .9rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(.ai-btn, .al-btn, .btn, button[type="submit"], input[type="submit"], .blog-related > a[href="/blog.php"]),
+  body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"])::before,
+  body :is(.ai-btn, .al-btn, .btn, button[type="submit"], .blog-related > a[href="/blog.php"])::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}
