@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="sm-title sm-desc">
+<title id="sm-title">Social Media Series illustration</title><desc id="sm-desc">Consistent visual system across social post templates</desc>
+<rect width="800" height="500" fill="#172338"/>
+<!-- 3x3 grid of social cards -->
+<!-- Row 1 -->
+<rect x="40" y="40" width="150" height="150" rx="10" fill="#c61920"/>
+<rect x="55" y="55" width="120" height="80" rx="4" fill="#ffffff20"/>
+<rect x="55" y="145" width="90" height="10" rx="2" fill="#ffffffcc"/>
+<rect x="55" y="162" width="60" height="8" rx="2" fill="#ffffff80"/>
+<rect x="210" y="40" width="150" height="150" rx="10" fill="#202c45"/>
+<rect x="225" y="55" width="120" height="80" rx="4" fill="#c6192030"/>
+<rect x="225" y="145" width="90" height="10" rx="2" fill="#ffffffcc"/>
+<rect x="225" y="162" width="60" height="8" rx="2" fill="#ffffff80"/>
+<circle cx="258" cy="95" r="30" fill="#c61920" opacity=".8"/>
+<rect x="380" y="40" width="150" height="150" rx="10" fill="#1a2d47"/>
+<rect x="395" y="55" width="120" height="80" rx="4" fill="#c6192020"/>
+<rect x="395" y="145" width="90" height="10" rx="2" fill="#ffffffcc"/>
+<rect x="395" y="162" width="60" height="8" rx="2" fill="#ffffff80"/>
+<polygon points="445,65 475,120 415,120" fill="#c61920" opacity=".8"/>
+<!-- Row 2 -->
+<rect x="40" y="210" width="150" height="150" rx="10" fill="#1e3a5f"/>
+<rect x="55" y="225" width="120" height="80" rx="4" fill="#80bfc730"/>
+<rect x="55" y="315" width="90" height="10" rx="2" fill="#ffffffcc"/>
+<rect x="55" y="332" width="60" height="8" rx="2" fill="#ffffff80"/>
+<rect x="210" y="210" width="150" height="150" rx="10" fill="#c61920"/>
+<rect x="225" y="225" width="120" height="80" rx="4" fill="#ffffff20"/>
+<rect x="225" y="315" width="90" height="10" rx="2" fill="#ffffffcc"/>
+<rect x="225" y="332" width="60" height="8" rx="2" fill="#ffffff80"/>
+<rect x="380" y="210" width="150" height="150" rx="10" fill="#202c45"/>
+<rect x="395" y="225" width="120" height="80" rx="4" fill="#b5a1df30"/>
+<rect x="395" y="315" width="90" height="10" rx="2" fill="#ffffffcc"/>
+<rect x="395" y="332" width="60" height="8" rx="2" fill="#ffffff80"/>
+<!-- Row 3 -->
+<rect x="40" y="380" width="150" height="80" rx="10" fill="#202c45"/>
+<rect x="55" y="390" width="120" height="58" rx="4" fill="#c6192020"/>
+<rect x="210" y="380" width="150" height="80" rx="10" fill="#c61920"/>
+<rect x="225" y="390" width="120" height="58" rx="4" fill="#ffffff20"/>
+<rect x="380" y="380" width="150" height="80" rx="10" fill="#1a2d47"/>
+<rect x="395" y="390" width="120" height="58" rx="4" fill="#80bfc730"/>
+<!-- Design system panel -->
+<rect x="560" y="40" width="200" height="420" rx="10" fill="#1a2d47" stroke="#3d5a7a" stroke-width="1.5"/>
+<text x="578" y="70" fill="#e0e8f2" font-family="Arial,sans-serif" font-size="13" font-weight="bold">Design System</text>
+<!-- Token list -->
+<text x="578" y="100" fill="#c61920" font-family="Arial,sans-serif" font-size="11" font-weight="bold">COLOURS</text>
+<rect x="578" y="108" width="22" height="22" rx="3" fill="#c61920"/>
+<rect x="606" y="108" width="22" height="22" rx="3" fill="#202c45"/>
+<rect x="634" y="108" width="22" height="22" rx="3" fill="#80bfc7"/>
+<rect x="662" y="108" width="22" height="22" rx="3" fill="#e9b994"/>
+<text x="578" y="150" fill="#c61920" font-family="Arial,sans-serif" font-size="11" font-weight="bold">FONTS</text>
+<text x="578" y="168" fill="#f8f4ee" font-family="Georgia,serif" font-size="16" font-weight="bold">Title font</text>
+<text x="578" y="188" fill="#94afc8" font-family="Arial,sans-serif" font-size="12">Body font</text>
+<text x="578" y="210" fill="#c61920" font-family="Arial,sans-serif" font-size="11" font-weight="bold">SHAPES</text>
+<rect x="578" y="218" width="40" height="40" rx="6" fill="none" stroke="#c61920" stroke-width="2"/>
+<circle cx="638" cy="238" r="20" fill="none" stroke="#80bfc7" stroke-width="2"/>
+<polygon points="683,218 703,258 663,258" fill="none" stroke="#e9b994" stroke-width="2"/>
+<text x="578" y="275" fill="#c61920" font-family="Arial,sans-serif" font-size="11" font-weight="bold">SPACING</text>
+<rect x="578" y="283" width="8" height="8" rx="1" fill="#3d5a7a"/>
+<rect x="594" y="283" width="16" height="8" rx="1" fill="#3d5a7a"/>
+<rect x="618" y="283" width="24" height="8" rx="1" fill="#3d5a7a"/>
+<rect x="650" y="283" width="32" height="8" rx="1" fill="#3d5a7a"/>
+<text x="578" y="308" fill="#68788c" font-family="Arial,sans-serif" font-size="10">4px · 8px · 16px · 32px</text>
+<!-- Template label -->
+<text x="578" y="340" fill="#c61920" font-family="Arial,sans-serif" font-size="11" font-weight="bold">TEMPLATE</text>
+<rect x="578" y="348" width="160" height="90" rx="6" fill="#213350" stroke="#3d5a7a"/>
+<rect x="590" y="358" width="136" height="60" rx="3" fill="#2d4a6a"/>
+<rect x="590" y="425" width="80" height="8" rx="2" fill="#c61920"/>
+<rect x="590" y="438" width="50" height="6" rx="2" fill="#3d5a7a"/>
+<!-- Label -->
+<text x="40" y="494" fill="#e0e8f2" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">SOCIAL MEDIA</text>
+</svg>

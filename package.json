@@ -1,0 +1,21 @@
+{
+  "name": "adoro-multimedia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adoro Multimedia institute and college website",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
+    "chat": "node tools/serve.mjs",
+    "optimize": "python3 tools/apply-responsive.py && python3 tools/optimize.py && python3 tools/apply-header.py && python3 tools/apply-footer.py && python3 tools/apply-branding.py && python3 tools/apply-typography.py",
+    "check": "python3 tools/check-site.py",
+    "header": "python3 tools/apply-header.py",
+    "footer": "python3 tools/apply-footer.py",
+    "branding": "python3 tools/apply-branding.py",
+    "typography": "python3 tools/apply-typography.py",
+    "blog": "python3 tools/build-blog.py",
+    "check:blog": "python3 tools/check-blog.py",
+    "chatbot": "python3 tools/apply-chatbot.py",
+    "contact-float": "python3 tools/apply-chatbot.py"
+  }
+}

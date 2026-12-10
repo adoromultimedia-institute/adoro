@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="wf-title wf-desc">
+<title id="wf-title">Wireframes illustration</title><desc id="wf-desc">Low fidelity wireframe layout with annotations</desc>
+<rect width="800" height="500" fill="#172338"/>
+<!-- Left wireframe (mobile) -->
+<rect x="40" y="30" width="180" height="340" rx="12" fill="#1a2d47" stroke="#3d5a7a" stroke-width="2"/>
+<text x="90" y="22" fill="#94afc8" font-family="Arial,sans-serif" font-size="11">Mobile</text>
+<!-- Nav bar -->
+<rect x="52" y="42" width="156" height="30" rx="4" fill="#2d4a6a"/>
+<rect x="62" y="50" width="40" height="14" rx="2" fill="#3d5a7a"/>
+<rect x="174" y="50" width="24" height="14" rx="2" fill="#c61920" opacity=".6"/>
+<!-- Hero -->
+<rect x="52" y="80" width="156" height="80" rx="4" fill="#213350"/>
+<line x1="52" y1="80" x2="208" y2="160" stroke="#3d5a7a" stroke-width="1"/>
+<line x1="208" y1="80" x2="52" y2="160" stroke="#3d5a7a" stroke-width="1"/>
+<!-- Content blocks -->
+<rect x="52" y="168" width="156" height="12" rx="2" fill="#3d5a7a"/>
+<rect x="52" y="186" width="130" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="52" y="202" width="145" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="52" y="218" width="110" height="10" rx="2" fill="#2d4a6a"/>
+<!-- Cards -->
+<rect x="52" y="240" width="72" height="80" rx="4" fill="#213350"/>
+<line x1="52" y1="240" x2="124" y2="320" stroke="#3d5a7a" stroke-width=".8"/>
+<line x1="124" y1="240" x2="52" y2="320" stroke="#3d5a7a" stroke-width=".8"/>
+<rect x="136" y="240" width="72" height="80" rx="4" fill="#213350"/>
+<line x1="136" y1="240" x2="208" y2="320" stroke="#3d5a7a" stroke-width=".8"/>
+<line x1="208" y1="240" x2="136" y2="320" stroke="#3d5a7a" stroke-width=".8"/>
+<!-- CTA button -->
+<rect x="90" y="330" width="80" height="28" rx="14" fill="#c61920" opacity=".8"/>
+<!-- Right wireframe (desktop) -->
+<rect x="260" y="30" width="490" height="380" rx="10" fill="#1a2d47" stroke="#3d5a7a" stroke-width="2"/>
+<text x="455" y="22" fill="#94afc8" font-family="Arial,sans-serif" font-size="11">Desktop</text>
+<!-- Desktop nav -->
+<rect x="272" y="42" width="466" height="38" rx="4" fill="#2d4a6a"/>
+<rect x="282" y="52" width="60" height="18" rx="2" fill="#3d5a7a"/>
+<rect x="600" y="52" width="45" height="18" rx="9" fill="#c61920" opacity=".8"/>
+<rect x="510" y="52" width="40" height="18" rx="2" fill="#3d5a7a"/>
+<rect x="558" y="52" width="38" height="18" rx="2" fill="#3d5a7a"/>
+<!-- Hero section desktop -->
+<rect x="272" y="88" width="285" height="150" rx="4" fill="#213350"/>
+<line x1="272" y1="88" x2="557" y2="238" stroke="#3d5a7a" stroke-width="1"/>
+<line x1="557" y1="88" x2="272" y2="238" stroke="#3d5a7a" stroke-width="1"/>
+<rect x="563" y="88" width="175" height="150" rx="4" fill="#1e3550"/>
+<rect x="575" y="100" width="150" height="12" rx="2" fill="#3d5a7a"/>
+<rect x="575" y="118" width="130" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="575" y="134" width="140" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="575" y="150" width="120" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="575" y="176" width="90" height="28" rx="14" fill="#c61920" opacity=".7"/>
+<!-- 3 column section -->
+<rect x="272" y="248" width="145" height="100" rx="4" fill="#213350"/>
+<line x1="272" y1="248" x2="417" y2="348" stroke="#3d5a7a" stroke-width=".8"/>
+<line x1="417" y1="248" x2="272" y2="348" stroke="#3d5a7a" stroke-width=".8"/>
+<rect x="427" y="248" width="145" height="100" rx="4" fill="#213350"/>
+<line x1="427" y1="248" x2="572" y2="348" stroke="#3d5a7a" stroke-width=".8"/>
+<line x1="572" y1="248" x2="427" y2="348" stroke="#3d5a7a" stroke-width=".8"/>
+<rect x="582" y="248" width="156" height="100" rx="4" fill="#213350"/>
+<line x1="582" y1="248" x2="738" y2="348" stroke="#3d5a7a" stroke-width=".8"/>
+<line x1="738" y1="248" x2="582" y2="348" stroke="#3d5a7a" stroke-width=".8"/>
+<!-- Footer strip -->
+<rect x="272" y="358" width="466" height="40" rx="4" fill="#2d4a6a"/>
+<!-- Annotation arrows -->
+<g stroke="#e9b994" stroke-width="1.5" fill="#e9b994" stroke-dasharray="4 2">
+  <line x1="738" y1="62" x2="790" y2="62"/>
+  <line x1="738" y1="163" x2="790" y2="163"/>
+  <line x1="738" y1="298" x2="790" y2="298"/>
+</g>
+<g fill="#e9b994" font-family="Arial,sans-serif" font-size="10">
+  <text x="755" y="58" fill="#e9b994">nav</text>
+  <text x="755" y="159" fill="#e9b994">hero</text>
+  <text x="755" y="294" fill="#e9b994">cards</text>
+</g>
+<!-- Label -->
+<text x="40" y="488" fill="#e0e8f2" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">WIREFRAMING</text>
+</svg>

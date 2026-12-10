@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="pe-title pe-desc">
+<title id="pe-title">Course Enquiry Flow illustration</title><desc id="pe-desc">User flow prototype from landing to confirmation screen</desc>
+<rect width="800" height="500" fill="#172338"/>
+<!-- Screen 1: Landing -->
+<rect x="30" y="45" width="130" height="200" rx="8" fill="#1a2d47" stroke="#3d5a7a" stroke-width="1.5"/>
+<text x="58" y="38" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">1. Landing</text>
+<rect x="40" y="55" width="110" height="20" rx="2" fill="#c61920"/>
+<rect x="40" y="82" width="110" height="55" rx="2" fill="#213350"/>
+<line x1="40" y1="82" x2="150" y2="137" stroke="#3d5a7a" stroke-width=".8"/>
+<line x1="150" y1="82" x2="40" y2="137" stroke="#3d5a7a" stroke-width=".8"/>
+<rect x="40" y="145" width="110" height="10" rx="2" fill="#3d5a7a"/>
+<rect x="40" y="161" width="90" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="40" y="177" width="100" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="58" y="197" width="74" height="28" rx="14" fill="#c61920"/>
+<text x="68" y="216" fill="#fff" font-family="Arial,sans-serif" font-size="11">Enquire</text>
+<!-- Arrow 1→2 -->
+<line x1="165" y1="145" x2="195" y2="145" stroke="#80bfc7" stroke-width="2"/>
+<polygon points="193,140 203,145 193,150" fill="#80bfc7"/>
+<!-- Screen 2: Form -->
+<rect x="200" y="45" width="130" height="200" rx="8" fill="#1a2d47" stroke="#80bfc7" stroke-width="2"/>
+<text x="230" y="38" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">2. Enquiry Form</text>
+<rect x="210" y="55" width="110" height="16" rx="2" fill="#2d4a6a"/>
+<text x="218" y="68" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">Name</text>
+<rect x="210" y="77" width="110" height="22" rx="3" fill="#213350" stroke="#80bfc7" stroke-width="1.5"/>
+<rect x="210" y="107" width="110" height="16" rx="2" fill="#2d4a6a"/>
+<text x="218" y="120" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">Email</text>
+<rect x="210" y="129" width="110" height="22" rx="3" fill="#213350" stroke="#3d5a7a" stroke-width="1"/>
+<rect x="210" y="159" width="110" height="16" rx="2" fill="#2d4a6a"/>
+<text x="218" y="172" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">Course interest</text>
+<rect x="210" y="181" width="110" height="22" rx="3" fill="#213350" stroke="#3d5a7a" stroke-width="1"/>
+<rect x="228" y="212" width="74" height="22" rx="11" fill="#c61920"/>
+<text x="239" y="228" fill="#fff" font-family="Arial,sans-serif" font-size="11">Submit</text>
+<!-- Error state fork -->
+<line x1="265" y1="244" x2="265" y2="274" stroke="#c61920" stroke-width="1.5" stroke-dasharray="4 2"/>
+<rect x="200" y="274" width="130" height="60" rx="6" fill="#2d1a1a" stroke="#c61920" stroke-width="1.5"/>
+<text x="218" y="298" fill="#c61920" font-family="Arial,sans-serif" font-size="10" font-weight="bold">⚠ Validation Error</text>
+<text x="218" y="314" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">Email is required</text>
+<!-- Arrow 2→3 (success) -->
+<line x1="335" y1="145" x2="365" y2="145" stroke="#80bfc7" stroke-width="2"/>
+<polygon points="363,140 373,145 363,150" fill="#80bfc7"/>
+<!-- Screen 3: Review -->
+<rect x="370" y="45" width="130" height="200" rx="8" fill="#1a2d47" stroke="#3d5a7a" stroke-width="1.5"/>
+<text x="395" y="38" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">3. Review</text>
+<rect x="380" y="55" width="110" height="14" rx="2" fill="#2d4a6a"/>
+<text x="388" y="67" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">Confirm details</text>
+<rect x="380" y="76" width="110" height="10" rx="2" fill="#3d5a7a"/>
+<rect x="380" y="92" width="80" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="380" y="108" width="95" height="10" rx="2" fill="#2d4a6a"/>
+<rect x="380" y="124" width="110" height="1" fill="#3d5a7a"/>
+<text x="388" y="142" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">3D Animation</text>
+<rect x="380" y="150" width="110" height="1" fill="#3d5a7a"/>
+<rect x="388" y="168" width="45" height="22" rx="11" fill="#2d4a6a"/>
+<text x="396" y="184" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">Edit</text>
+<rect x="440" y="168" width="50" height="22" rx="11" fill="#c61920"/>
+<text x="449" y="184" fill="#fff" font-family="Arial,sans-serif" font-size="10">Confirm</text>
+<!-- Arrow 3→4 -->
+<line x1="505" y1="145" x2="535" y2="145" stroke="#80bfc7" stroke-width="2"/>
+<polygon points="533,140 543,145 533,150" fill="#80bfc7"/>
+<!-- Screen 4: Success -->
+<rect x="540" y="45" width="130" height="200" rx="8" fill="#1a3550" stroke="#80bfc7" stroke-width="2"/>
+<text x="563" y="38" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">4. Confirmation</text>
+<circle cx="605" cy="118" r="35" fill="#20a060" opacity=".8"/>
+<text x="590" y="125" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="bold">✓</text>
+<text x="560" y="172" fill="#80bfc7" font-family="Arial,sans-serif" font-size="11" font-weight="bold">Thank you!</text>
+<text x="554" y="190" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">We'll contact you</text>
+<text x="560" y="204" fill="#94afc8" font-family="Arial,sans-serif" font-size="10">within 24 hours.</text>
+<rect x="560" y="215" width="90" height="22" rx="11" fill="#c61920" opacity=".8"/>
+<text x="572" y="231" fill="#fff" font-family="Arial,sans-serif" font-size="11">View Courses</text>
+<!-- Flow map at bottom -->
+<rect x="30" y="380" width="720" height="80" rx="10" fill="#1a2d47" stroke="#3d5a7a" stroke-width="1.5"/>
+<text x="50" y="405" fill="#e0e8f2" font-family="Arial,sans-serif" font-size="12" font-weight="bold">User Journey Flow</text>
+<g font-family="Arial,sans-serif" font-size="11" fill="#94afc8">
+  <rect x="50" y="415" width="90" height="28" rx="4" fill="#c61920" opacity=".7"/>
+  <text x="62" y="434" fill="#fff">Landing</text>
+  <line x1="142" y1="429" x2="162" y2="429" stroke="#3d5a7a" stroke-width="1.5"/>
+  <polygon points="160,425 170,429 160,433" fill="#3d5a7a"/>
+  <rect x="168" y="415" width="90" height="28" rx="4" fill="#213350" stroke="#3d5a7a"/>
+  <text x="180" y="434" fill="#e0e8f2">Form</text>
+  <line x1="260" y1="429" x2="280" y2="429" stroke="#3d5a7a" stroke-width="1.5"/>
+  <polygon points="278,425 288,429 278,433" fill="#3d5a7a"/>
+  <rect x="286" y="415" width="90" height="28" rx="4" fill="#213350" stroke="#3d5a7a"/>
+  <text x="295" y="434" fill="#e0e8f2">Review</text>
+  <line x1="378" y1="429" x2="398" y2="429" stroke="#3d5a7a" stroke-width="1.5"/>
+  <polygon points="396,425 406,429 396,433" fill="#3d5a7a"/>
+  <rect x="404" y="415" width="100" height="28" rx="4" fill="#20a060" opacity=".7"/>
+  <text x="416" y="434" fill="#fff">Confirmed</text>
+</g>
+<!-- Label -->
+<text x="40" y="494" fill="#e0e8f2" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">INTERACTION DESIGN</text>
+</svg>
