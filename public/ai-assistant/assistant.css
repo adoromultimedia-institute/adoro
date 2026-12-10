@@ -18,7 +18,10 @@
   font-family: var(--adoro-ai-font);
   position: fixed;
   z-index: 2147483000;
-  inset: auto 18px 18px auto;
+  top: auto;
+  right: auto;
+  bottom: 18px;
+  left: 18px;
   color: var(--adoro-ai-ink);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
@@ -81,7 +84,8 @@
 
 .adoro-ai-panel {
   position: absolute;
-  right: 0;
+  left: 0;
+  right: auto;
   bottom: 64px;
   width: min(392px, calc(100vw - 28px));
   height: min(620px, calc(100vh - 100px));
@@ -94,7 +98,7 @@
     linear-gradient(180deg, #f7fafc 0%, var(--adoro-ai-paper) 100%);
   border: 1px solid rgba(20, 32, 56, 0.08);
   box-shadow: var(--adoro-ai-shadow);
-  transform-origin: bottom right;
+  transform-origin: bottom left;
   animation: adoro-ai-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -474,7 +478,10 @@
 
 @media (max-width: 640px) {
   #adoro-ai-root {
-    inset: auto 10px 10px auto;
+    top: auto;
+    right: auto;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    left: max(10px, env(safe-area-inset-left, 0px));
   }
 
   .adoro-ai-launcher {

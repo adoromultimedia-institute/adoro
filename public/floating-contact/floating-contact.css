@@ -1,0 +1,155 @@
+/* Adoro floating WhatsApp + Call dock — bottom-right of the viewport */
+#adoro-float-contact {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147482990;
+  top: auto !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  left: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: "Open Sans", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  pointer-events: none;
+}
+
+#adoro-float-contact *,
+#adoro-float-contact *::before,
+#adoro-float-contact *::after {
+  box-sizing: border-box;
+}
+
+.adoro-float-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(20, 32, 56, 0.22);
+  transform: translateZ(0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.adoro-float-btn:hover,
+.adoro-float-btn:focus-visible {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 18px 34px rgba(20, 32, 56, 0.28);
+  outline: none;
+}
+
+.adoro-float-btn:focus-visible {
+  outline: 3px solid #f5b963;
+  outline-offset: 3px;
+}
+
+.adoro-float-btn__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.adoro-float-btn__icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.adoro-float-btn__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.adoro-float-btn__sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.adoro-float-btn--whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #1ebe57 55%, #128c7e 100%);
+}
+
+.adoro-float-btn--call {
+  background: linear-gradient(135deg, #c51f29 0%, #9e1520 100%);
+}
+
+@media (max-width: 640px) {
+  #adoro-float-contact {
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+    left: auto !important;
+    gap: 10px;
+  }
+
+  .adoro-float-btn {
+    min-height: 48px;
+    padding: 0 12px 0 10px;
+  }
+
+  .adoro-float-btn__sub {
+    display: none;
+  }
+}
+
+/* Icon-only on narrow phones so the dock stays clear of content */
+@media (max-width: 420px) {
+  .adoro-float-btn {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+  }
+
+  .adoro-float-btn__icon {
+    width: 48px;
+    height: 48px;
+    background: transparent;
+  }
+
+  .adoro-float-btn__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .adoro-float-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adoro-float-btn {
+    transition: none;
+  }
+
+  .adoro-float-btn:hover,
+  .adoro-float-btn:focus-visible {
+    transform: none;
+  }
+}
