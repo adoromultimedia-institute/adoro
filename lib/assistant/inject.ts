@@ -1,6 +1,6 @@
 const ASSISTANT_ASSETS = `
-<link rel="stylesheet" href="/ai-assistant/assistant.css?v=annette2">
-<script src="/ai-assistant/assistant.js?v=annette2" defer></script>
+<link rel="stylesheet" href="/ai-assistant/assistant.css?v=adoro4">
+<script src="/ai-assistant/assistant.js?v=adoro4" defer></script>
 `;
 
 /** Inject free internal AI voice + chat widget into mirrored HTML pages. */

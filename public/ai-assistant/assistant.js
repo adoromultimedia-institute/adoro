@@ -52,7 +52,7 @@
   var root = el("div", null, {
     id: "adoro-ai-root",
     role: "region",
-    "aria-label": "Annette AI voice assistant",
+    "aria-label": "Adoro AI voice assistant",
   });
   var launcher = el("button", "adoro-ai-launcher", {
     type: "button",
@@ -60,24 +60,24 @@
     "aria-controls": "adoro-ai-panel",
   });
   launcher.innerHTML =
-    '<span class="adoro-ai-launcher__orb" aria-hidden="true">A</span><span class="adoro-ai-launcher__label">Annette<span class="adoro-ai-launcher__sub">AI Voice · Free</span></span>';
+    '<span class="adoro-ai-launcher__orb" aria-hidden="true">AI</span><span class="adoro-ai-launcher__label">Adoro AI<span class="adoro-ai-launcher__sub">Chat &amp; Voice</span></span>';
 
   var panel = el("div", "adoro-ai-panel", {
     id: "adoro-ai-panel",
     role: "dialog",
-    "aria-label": "Annette AI chat",
+    "aria-label": "Adoro AI chat",
     "aria-modal": "true",
     hidden: "hidden",
   });
 
   var header = el("div", "adoro-ai-header");
   header.innerHTML =
-    '<div class="adoro-ai-header__identity"><div class="adoro-ai-header__mark" aria-hidden="true">A</div><div class="adoro-ai-header__text"><strong>Annette</strong><span>Adoro AI voice agent</span></div></div>';
+    '<div class="adoro-ai-header__identity"><div class="adoro-ai-header__mark" aria-hidden="true">AI</div><div class="adoro-ai-header__text"><strong>Adoro AI</strong><span>Chat &amp; Voice guide</span></div></div>';
 
   var headerActions = el("div", "adoro-ai-header__actions");
   var voiceToggle = el("button", "adoro-ai-icon-btn", {
     type: "button",
-    title: "Toggle Annette spoken replies",
+    title: "Toggle spoken replies",
     "aria-label": "Toggle spoken replies",
     "aria-pressed": "true",
   });
@@ -98,7 +98,7 @@
   var composer = el("form", "adoro-ai-composer");
   var micBtn = el("button", "adoro-ai-mic", {
     type: "button",
-    title: "Talk to Annette",
+    title: "Talk to Adoro AI",
     "aria-label": "Start voice input",
     "aria-pressed": "false",
   });
@@ -107,8 +107,8 @@
     '<span class="adoro-ai-mic__wave" aria-hidden="true"><i></i><i></i><i></i></span>';
   var input = el("textarea", null, {
     rows: "1",
-    placeholder: "Ask Annette about courses, admissions…",
-    "aria-label": "Message Annette",
+    placeholder: "Ask about courses, admissions, campuses…",
+    "aria-label": "Message Adoro AI",
     enterkeyhint: "send",
   });
   var sendBtn = el("button", "adoro-ai-send", {
@@ -272,7 +272,7 @@
     if (!voiceOn) return;
     stopSpeaking();
     root.classList.add("adoro-ai--speaking");
-    setStatus("Annette speaking…", true);
+    setStatus("Adoro AI speaking…", true);
 
     if (src && src !== annetteIntroSrc) loadAnnetteAudio(src);
     if (!annetteAudio) loadAnnetteAudio(src || annetteIntroSrc);
@@ -288,14 +288,14 @@
       audio.onended = null;
       audio.onerror = null;
       if (afterText) speakSynthesized(afterText);
-      else setStatus("Annette · ready");
+      else setStatus("Adoro AI · ready");
     };
 
     audio.onended = done;
     audio.onerror = function () {
       done();
       if (afterText) speakSynthesized(afterText);
-      else speakSynthesized("Hi, I’m Annette, your Adoro voice guide.");
+      else speakSynthesized("Hi, I’m Adoro AI, your course and admissions guide.");
     };
 
     audio.currentTime = 0;
@@ -306,7 +306,7 @@
         speaking = false;
         root.classList.remove("adoro-ai--speaking");
         speakSynthesized(
-          afterText || "Hi, I’m Annette, your Adoro voice guide. Ask about courses or admissions.",
+          afterText || "Hi, I’m Adoro AI. Ask about courses or admissions.",
         );
       });
     }
@@ -331,7 +331,7 @@
   function appendBubble(role, content, links) {
     var bubble = el("div", "adoro-ai-bubble adoro-ai-bubble--" + role);
     var meta = el("span", "adoro-ai-bubble__meta", {
-      text: role === "user" ? "You" : "Annette",
+      text: role === "user" ? "You" : "Adoro AI",
     });
     var body = el("div");
     body.textContent = content;
@@ -398,21 +398,21 @@
       appendBubble(
         "assistant",
         data.welcome ||
-          "Hi! I’m Annette, your Adoro voice guide. Ask about courses, admissions, campuses, or tap the mic to talk.",
+          "Hi! I’m Adoro AI. Ask about courses, admissions, campuses, or tap the mic to talk.",
       );
       renderSuggestions(data.suggestions || []);
-      setStatus("Annette voice ready · free forever");
+      setStatus("Adoro AI voice ready");
     } catch (err) {
       appendBubble(
         "assistant",
-        "Hi! I’m Annette. Ask me about courses, admissions, campuses, hours, or placement.",
+        "Hi! I’m Adoro AI. Ask me about courses, admissions, campuses, hours, or placement.",
       );
       renderSuggestions([
         "What courses do you offer?",
         "How do I apply for admissions?",
         "Where is the Coimbatore campus?",
       ]);
-      setStatus("Annette ready");
+      setStatus("Adoro AI ready");
     }
   }
 
@@ -427,7 +427,7 @@
     input.value = "";
     autoSize();
     var typing = showTyping();
-    setStatus("Annette retrieving…", true);
+    setStatus("Adoro AI retrieving…", true);
     sendBtn.disabled = true;
 
     try {
@@ -442,7 +442,7 @@
       history.push({ role: "assistant", content: data.reply });
       appendBubble("assistant", data.reply, data.links || []);
       renderSuggestions(data.suggestions || []);
-      setStatus("Annette · RAG");
+      setStatus("Adoro AI · RAG");
       speak({ voice: data.voice || data.reply, voiceAudio: data.voiceAudio || null });
     } catch (err) {
       typing.remove();
@@ -508,7 +508,7 @@
       listening = true;
       micBtn.setAttribute("aria-pressed", "true");
       root.classList.add("adoro-ai--listening");
-      setStatus("Annette is listening…", true);
+      setStatus("Adoro AI is listening…", true);
     };
 
     recognition.onerror = function (event) {
@@ -522,7 +522,7 @@
       var wasListening = listening;
       stopListening();
       if (wasListening && finalText) sendMessage(finalText);
-      else if (wasListening) setStatus("Tap mic to talk to Annette");
+      else if (wasListening) setStatus("Tap mic to talk");
     };
 
     recognition.onresult = function (event) {
@@ -535,7 +535,7 @@
       }
       input.value = (finalText || interim).trim();
       autoSize();
-      if (finalText) setStatus("Got it — Annette answering…", true);
+      if (finalText) setStatus("Got it — answering…", true);
     };
 
     try {
@@ -556,7 +556,7 @@
     voiceOn = !voiceOn;
     voiceToggle.setAttribute("aria-pressed", voiceOn ? "true" : "false");
     if (!voiceOn) stopSpeaking();
-    setStatus(voiceOn ? "Annette voice on" : "Annette voice off");
+    setStatus(voiceOn ? "Voice on" : "Voice off");
   });
   micBtn.addEventListener("click", startListening);
   composer.addEventListener("submit", function (event) {

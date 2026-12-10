@@ -22,7 +22,7 @@ Open [http://localhost:3000](http://localhost:3000).
 Every mirrored page loads a free, internal **Adoro AI** widget (bottom-right):
 
 - Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — no paid AI API
-- **Annette** voice agent: branded intro MP3 + female Web Speech TTS/STT with barge-in
+- **Adoro AI** voice agent: branded intro MP3 + female Web Speech TTS/STT with barge-in
 - Responsive floating widget on mobile and desktop — free forever for this clone
 
 ## Re-mirror from production
