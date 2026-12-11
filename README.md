@@ -22,7 +22,7 @@ Open [http://localhost:3000](http://localhost:3000).
 Every mirrored page loads an **Adoro AI** widget (bottom-left chat) and a separate **Voice Agent** launcher (bottom-right):
 
 - Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — works with no API key (free forever)
-- Optional **Gemini Flash** polish when `GEMINI_API_KEY` is set (see `.env.example`); fails soft back to RAG
+- Optional **Gemini** polish when `GEMINI_API_KEY` is set (see `.env.example`); **always-free** model cascade on 429/503, then soft back to RAG
 - Multilingual UI + replies: **English / Tamil / Hindi / Malayalam / Telugu / Kannada**, plus **Auto** voice/text language detection (mic + TTS follow the detected language)
 - Browser voice: branded intro MP3 + Web Speech TTS/STT with barge-in
 
@@ -32,8 +32,9 @@ Full-page hands-free agent for **Adoro College of Multimedia**:
 
 - Open [http://localhost:3000/ai-voice-agent](http://localhost:3000/ai-voice-agent)
 - API: `/api/voice-agent` (turn) + `/api/voice-agent/speak` (Google TTS only)
-- Brain: same RAG + Gemini Flash grounding as the chat widget
-- Voice out: **Google Gemini TTS** (`GEMINI_TTS_MODEL`, default `gemini-2.5-flash-preview-tts`, voice `Kore`) when the API key is set; otherwise browser Google voices
+- Brain: same RAG + Gemini grounding as the chat widget (always-free chat fallbacks)
+- Voice out: **Google Gemini TTS** free cascade (`gemini-3.8-flash-lite-tts` → … → browser voices; voice `Kore`)
+- Live API free models (`gemini-4-live`, `gemini-3.8-live`, …) are catalogued in provider setup for Voice Agent / future Live wiring
 - Call loop: listen → answer → speak → listen again (say “stop” to end)
 
 ```bash

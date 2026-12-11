@@ -5,9 +5,15 @@
  * Uses the public Generative Language REST API — no extra npm package —
  * so Hostinger Node.js deploys stay light.
  *
+ * Provider setup defaults to always-free Google AI Studio models with
+ * auto-fallback (see `./providers`). On 429/503/404 the next free chat
+ * model is tried; any total failure returns null so callers use RAG.
+ *
  * Env:
  *   GEMINI_API_KEY / GOOGLE_AI_API_KEY  — required to enable
- *   GEMINI_MODEL                       — default gemini-3.8-flash
+ *   GEMINI_MODEL                       — primary chat model
+ *   GEMINI_FALLBACK_MODELS             — comma-separated extras
+ *   GEMINI_PROVIDER_TIER               — always-free (default) | paid
  *   GEMINI_ENABLED                     — "0" / "false" forces off even with a key
  */
 
@@ -17,15 +23,22 @@ import {
   LANG_META,
   type AssistantLang,
 } from "./i18n";
+import {
+  getPrimaryModel,
+  resolveModelFallbackChain,
+  shouldFallbackToNextModel,
+} from "./providers";
 import type { ChatMessage } from "./types";
 
-const DEFAULT_MODEL = "gemini-3.8-flash";
-const REQUEST_TIMEOUT_MS = 20_000;
+const REQUEST_TIMEOUT_MS = 12_000;
 const MAX_OUTPUT_CHARS = 1600;
 
 export type GeminiConfig = {
   apiKey: string;
+  /** Primary chat model (first in the free fallback chain). */
   model: string;
+  /** Ordered auto-fallback chat models (always-free by default). */
+  fallbackModels: string[];
 };
 
 export function getGeminiConfig(): GeminiConfig | null {
@@ -38,9 +51,11 @@ export function getGeminiConfig(): GeminiConfig | null {
     "";
   if (!apiKey) return null;
 
+  const chain = resolveModelFallbackChain("chat");
   return {
     apiKey,
-    model: process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL,
+    model: chain[0] || getPrimaryModel("chat"),
+    fallbackModels: chain,
   };
 }
 
@@ -67,11 +82,92 @@ export type GeminiPolishInput = {
 export type GeminiPolishResult = {
   text: string;
   lang?: AssistantLang;
+  /** Which free-tier model produced the reply. */
+  model?: string;
 };
+
+type GeminiApiResponse = {
+  candidates?: Array<{
+    content?: { parts?: Array<{ text?: string }> };
+    finishReason?: string;
+  }>;
+};
+
+function modelSupportsThinkingBudget(model: string): boolean {
+  const id = model.toLowerCase();
+  // Flash-Lite / latest aliases reject thinkingConfig on free tier.
+  if (id.includes("flash-lite") || id.endsWith("-lite")) return false;
+  return true;
+}
+
+function buildPayload(
+  system: string,
+  historyTurns: Array<{ role: string; parts: Array<{ text: string }> }>,
+  userTurn: { role: string; parts: Array<{ text: string }> },
+  auto: boolean,
+  model: string,
+) {
+  return {
+    systemInstruction: {
+      parts: [{ text: system }],
+    },
+    contents: [...historyTurns, userTurn],
+    generationConfig: {
+      temperature: 0.35,
+      maxOutputTokens: 1024,
+      // Flash 3.x can spend the budget on "thinking" and truncate the
+      // visible reply — keep thinking off for short help-desk answers.
+      ...(modelSupportsThinkingBudget(model)
+        ? {
+            thinkingConfig: {
+              thinkingBudget: 0,
+            },
+          }
+        : {}),
+      ...(auto
+        ? {
+            responseMimeType: "application/json",
+          }
+        : {}),
+    },
+  };
+}
+
+function parsePolishText(
+  text: string,
+  auto: boolean,
+): GeminiPolishResult | null {
+  if (auto) {
+    try {
+      const parsed = JSON.parse(text) as {
+        lang?: string;
+        reply?: string;
+      };
+      const reply = String(parsed.reply || "").trim();
+      if (!reply) return null;
+      const clipped =
+        reply.length > MAX_OUTPUT_CHARS
+          ? `${reply.slice(0, MAX_OUTPUT_CHARS).trim()}…`
+          : reply;
+      return {
+        text: clipped,
+        lang: isAssistantLang(parsed.lang) ? parsed.lang : undefined,
+      };
+    } catch {
+      // Fall through: treat as plain text if model ignored JSON.
+    }
+  }
+
+  const clipped =
+    text.length > MAX_OUTPUT_CHARS
+      ? `${text.slice(0, MAX_OUTPUT_CHARS).trim()}…`
+      : text;
+  return { text: clipped };
+}
 
 /**
  * Ask Gemini to rewrite a helpful Adoro reply using ONLY the provided facts.
- * Returns null on any failure so callers can fall back to internal RAG.
+ * Tries always-free chat models in order; returns null so callers fall back to RAG.
  */
 export async function polishWithGemini(
   input: GeminiPolishInput,
@@ -127,108 +223,111 @@ export async function polishWithGemini(
     ],
   };
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(config.model)}:generateContent`;
-  const payload = {
-    systemInstruction: {
-      parts: [{ text: system }],
-    },
-    contents: [...historyTurns, userTurn],
-    generationConfig: {
-      temperature: 0.35,
-      maxOutputTokens: 1024,
-      // Flash 3.x can spend the budget on "thinking" and truncate the
-      // visible reply — keep thinking off for short help-desk answers.
-      thinkingConfig: {
-        thinkingBudget: 0,
-      },
-      ...(auto
-        ? {
-            responseMimeType: "application/json",
+  const models = config.fallbackModels.length
+    ? config.fallbackModels
+    : [config.model];
+
+  for (let mi = 0; mi < models.length; mi++) {
+    const model = models[mi];
+    const payload = buildPayload(system, historyTurns, userTurn, auto, model);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    // Later fallbacks get a shorter budget so the whole cascade stays snappy.
+    const timeoutMs = mi === 0 ? REQUEST_TIMEOUT_MS : 8_000;
+
+    try {
+      // One soft retry for transient 503 only. Quota 429 skips straight to
+      // the next always-free model (same-model wait rarely recovers in time).
+      let retried503 = false;
+      while (true) {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": config.apiKey,
+          },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+
+        if (!response.ok) {
+          const errBody = await response.text().catch(() => "");
+          console.warn(
+            `[adoro-gemini] HTTP ${response.status} model=${model}`,
+            errBody.slice(0, 400),
+          );
+
+          if (response.status === 503 && !retried503) {
+            retried503 = true;
+            await new Promise((resolve) => setTimeout(resolve, 500));
+            continue;
           }
-        : {}),
-    },
-  };
 
-  try {
-    // One retry helps with free-tier 503 / transient overload.
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": config.apiKey,
-        },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
+          if (
+            shouldFallbackToNextModel(response.status) &&
+            mi < models.length - 1
+          ) {
+            console.warn(
+              `[adoro-gemini] always-free fallback → ${models[mi + 1]}`,
+            );
+            break;
+          }
+          return null;
+        }
 
-      if (!response.ok) {
-        const errBody = await response.text().catch(() => "");
+        const data = (await response.json()) as GeminiApiResponse;
+        const candidate = data.candidates?.[0];
+        const text = candidate?.content?.parts
+          ?.map((part) => part.text || "")
+          .join("")
+          .trim();
+
+        if (!text) {
+          if (mi < models.length - 1) {
+            console.warn(
+              `[adoro-gemini] empty reply; always-free fallback → ${models[mi + 1]}`,
+            );
+            break;
+          }
+          return null;
+        }
+
+        // Incomplete generations (cut mid-word) → try next free model, else RAG.
+        const finish = candidate?.finishReason || "";
+        if (finish === "MAX_TOKENS" && !/[.!?)]\s*$/.test(text) && !auto) {
+          if (mi < models.length - 1) {
+            console.warn(
+              `[adoro-gemini] truncated; always-free fallback → ${models[mi + 1]}`,
+            );
+            break;
+          }
+          return null;
+        }
+
+        const parsed = parsePolishText(text, auto);
+        if (!parsed) {
+          if (mi < models.length - 1) {
+            console.warn(
+              `[adoro-gemini] parse miss; always-free fallback → ${models[mi + 1]}`,
+            );
+            break;
+          }
+          return null;
+        }
+
+        return { ...parsed, model };
+      }
+    } catch (err) {
+      const name = err instanceof Error ? err.name : "";
+      console.warn(`[adoro-gemini] model=${model} error`, name || err);
+      if (mi < models.length - 1) {
         console.warn(
-          `[adoro-gemini] HTTP ${response.status} model=${config.model} attempt=${attempt + 1}`,
-          errBody.slice(0, 400),
+          `[adoro-gemini] always-free fallback → ${models[mi + 1]}`,
         );
-        if (
-          attempt === 0 &&
-          (response.status === 503 || response.status === 429)
-        ) {
-          await new Promise((resolve) => setTimeout(resolve, 600));
-          continue;
-        }
-        return null;
+        continue;
       }
-
-      const data = (await response.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-          finishReason?: string;
-        }>;
-      };
-
-      const candidate = data.candidates?.[0];
-      const text = candidate?.content?.parts
-        ?.map((part) => part.text || "")
-        .join("")
-        .trim();
-
-      if (!text) return null;
-
-      // Incomplete generations (cut mid-word) → prefer deterministic RAG.
-      const finish = candidate?.finishReason || "";
-      if (finish === "MAX_TOKENS" && !/[.!?)]\s*$/.test(text) && !auto) {
-        return null;
-      }
-
-      if (auto) {
-        try {
-          const parsed = JSON.parse(text) as {
-            lang?: string;
-            reply?: string;
-          };
-          const reply = String(parsed.reply || "").trim();
-          if (!reply) return null;
-          const clipped =
-            reply.length > MAX_OUTPUT_CHARS
-              ? `${reply.slice(0, MAX_OUTPUT_CHARS).trim()}…`
-              : reply;
-          return {
-            text: clipped,
-            lang: isAssistantLang(parsed.lang) ? parsed.lang : undefined,
-          };
-        } catch {
-          // Fall through: treat as plain text if model ignored JSON.
-        }
-      }
-
-      const clipped =
-        text.length > MAX_OUTPUT_CHARS
-          ? `${text.slice(0, MAX_OUTPUT_CHARS).trim()}…`
-          : text;
-      return { text: clipped };
+      return null;
     }
-
-    return null;
-  } catch {
-    return null;
   }
+
+  return null;
 }

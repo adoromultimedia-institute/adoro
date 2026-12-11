@@ -12,8 +12,14 @@ import {
 } from "@/lib/assistant/engine";
 import { LANG_META, isAutoLang, type AssistantLang } from "@/lib/assistant/i18n";
 import { isGeminiConfigured } from "@/lib/assistant/gemini";
+import {
+  getAlwaysFreeProviderSetup,
+  getPrimaryModel,
+  type ProviderSetupSummary,
+} from "@/lib/assistant/providers";
 import { VOICE_AGENT_META } from "./meta";
 import {
+  getTtsFallbackModels,
   getTtsModel,
   getTtsVoice,
   isVoiceAgentTtsConfigured,
@@ -43,8 +49,14 @@ export type VoiceAgentBootstrap = Omit<
     provider: "gemini-tts" | "browser";
     voice: string;
     model: string;
+    /** Always-free TTS auto-fallback chain. */
+    fallbackModels: string[];
   };
   geminiChat: boolean;
+  /** Always-free Google AI Studio provider + Live/chat/TTS fallbacks. */
+  providers: ProviderSetupSummary & {
+    livePrimary: string;
+  };
 };
 
 export function getVoiceAgentBootstrap(
@@ -52,6 +64,7 @@ export function getVoiceAgentBootstrap(
 ): VoiceAgentBootstrap {
   const base = getAssistantBootstrap(langInput);
   const ttsOn = isVoiceAgentTtsConfigured();
+  const providers = getAlwaysFreeProviderSetup();
   return {
     ...base,
     name: VOICE_AGENT_META.name,
@@ -67,19 +80,24 @@ export function getVoiceAgentBootstrap(
     placeholder: "Or type a question while on a call…",
     agent: VOICE_AGENT_META,
     geminiChat: isGeminiConfigured(),
+    providers: {
+      ...providers,
+      livePrimary: getPrimaryModel("live"),
+    },
     tts: {
       configured: ttsOn,
       provider: ttsOn ? "gemini-tts" : "browser",
       voice: getTtsVoice(),
       model: getTtsModel(),
+      fallbackModels: getTtsFallbackModels(),
     },
     ui: {
       ...base.ui,
       statusReady: ttsOn
-        ? "Voice Agent · Google TTS ready"
+        ? "Voice Agent · Google TTS ready (always-free)"
         : "Voice Agent · browser voice ready",
       statusGeminiReady: ttsOn
-        ? "Voice Agent · Gemini + Google TTS on"
+        ? "Voice Agent · Gemini + free TTS cascade on"
         : "Voice Agent · Gemini on · browser TTS",
       statusListening: "Listening… speak naturally",
       statusSpeaking: "Voice Agent speaking…",
