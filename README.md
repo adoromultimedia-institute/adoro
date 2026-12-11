@@ -19,11 +19,19 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Adoro AI (chat + voice)
 
-Every mirrored page loads a free, internal **Adoro AI** widget (bottom-right):
+Every mirrored page loads an **Adoro AI** widget (bottom-right):
 
-- Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — no paid AI API
-- **Adoro AI** voice agent: branded intro MP3 + female Web Speech TTS/STT with barge-in
-- Responsive floating widget on mobile and desktop — free forever for this clone
+- Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — works with no API key (free forever)
+- Optional **Gemini Flash** polish when `GEMINI_API_KEY` is set (see `.env.example`); fails soft back to RAG
+- Browser voice: branded intro MP3 + Web Speech TTS/STT with barge-in
+
+```bash
+cp .env.example .env.local
+# paste your Google AI Studio key into GEMINI_API_KEY, then:
+npm run dev
+```
+
+On Hostinger Node.js, add the same env vars in the website’s Environment variables panel and redeploy.
 
 ## Re-mirror from production
 

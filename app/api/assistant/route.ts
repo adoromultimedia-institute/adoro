@@ -1,9 +1,13 @@
-import { generateAssistantReply, getAssistantBootstrap, type ChatMessage } from "@/lib/assistant/engine";
+import {
+  generateAssistantReply,
+  getAssistantBootstrap,
+  type ChatMessage,
+} from "@/lib/assistant/engine";
 
 export async function GET() {
   return Response.json(getAssistantBootstrap(), {
     headers: {
-      "Cache-Control": "public, max-age=300",
+      "Cache-Control": "public, max-age=60",
     },
   });
 }
@@ -35,6 +39,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Message is too long" }, { status: 400 });
   }
 
-  const result = generateAssistantReply(message, history);
+  const result = await generateAssistantReply(message, history);
   return Response.json(result);
 }

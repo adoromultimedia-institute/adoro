@@ -1,26 +1,21 @@
+/**
+ * Adoro assistant engine.
+ *
+ * Default path: internal RAG (free forever, no external APIs).
+ * Optional path: when GEMINI_API_KEY is set, Gemini Flash rewrites the
+ * RAG-grounded answer; any Gemini failure falls back to pure RAG.
+ */
+
 import {
   ASSISTANT_META,
   KNOWLEDGE,
   QUICK_PROMPTS,
 } from "./knowledge";
+import { isGeminiConfigured, polishWithGemini } from "./gemini";
 import { normalize, retrieveChunks, uniqueLinksFromHits, type RagHit } from "./rag";
+import type { AssistantReply, AssistantSource, ChatMessage } from "./types";
 
-export type ChatMessage = {
-  role: "user" | "assistant";
-  content: string;
-};
-
-export type AssistantReply = {
-  reply: string;
-  /** Short, punctuation-clean line for TTS — kept under ~220 chars. */
-  voice: string;
-  /** Optional branded Annette sample (mp3) instead of / before synthesis. */
-  voiceAudio?: string | null;
-  links: { label: string; href: string }[];
-  suggestions: string[];
-  matchedIds: string[];
-  source: "internal-rag";
-};
+export type { AssistantReply, AssistantSource, ChatMessage };
 
 function isGreeting(query: string): boolean {
   return /^(hi|hello|hey|hii|hola|namaste|good (morning|afternoon|evening)|yo)\b/.test(query);
@@ -63,6 +58,7 @@ function pack(
   suggestions: string[],
   matchedIds: string[],
   voiceAudio: string | null = null,
+  source: AssistantSource = "internal-rag",
 ): AssistantReply {
   return {
     reply,
@@ -71,7 +67,7 @@ function pack(
     links,
     suggestions,
     matchedIds,
-    source: "internal-rag",
+    source,
   };
 }
 
@@ -119,6 +115,25 @@ function composeFromHits(hits: RagHit[]): { reply: string; voice: string; matche
   return { reply, voice, matchedIds };
 }
 
+function factsFromHits(hits: RagHit[]): string {
+  return hits
+    .map((hit) => {
+      const entry = KNOWLEDGE.find((k) => k.id === hit.chunk.entryId);
+      if (!entry) return `${hit.chunk.title}: ${hit.chunk.text}`;
+      return [
+        `Title: ${entry.title}`,
+        `Summary: ${entry.summary}`,
+        `Details: ${entry.details}`,
+        `Chunk: ${hit.chunk.text}`,
+      ].join("\n");
+    })
+    .join("\n\n---\n\n");
+}
+
+function topicHints(): string[] {
+  return KNOWLEDGE.map((entry) => entry.title);
+}
+
 function fallbackReply(message: string): AssistantReply {
   const reply = `I didn’t find an exact match for “${message.trim().slice(0, 80)}”. Ask about a course (Maya, UI/UX, Full-Stack), a campus (Coimbatore / Bangalore), admissions, hours, or placement.`;
   return pack(
@@ -134,8 +149,11 @@ function fallbackReply(message: string): AssistantReply {
   );
 }
 
-/** Internal RAG assistant — free forever, no external AI APIs. */
-export function generateAssistantReply(
+/**
+ * Build the deterministic internal-RAG reply (sync).
+ * Used as the always-available baseline and as Gemini fallback.
+ */
+export function generateRagReply(
   message: string,
   _history: ChatMessage[] = [],
 ): AssistantReply {
@@ -208,7 +226,62 @@ export function generateAssistantReply(
   );
 }
 
+/**
+ * Hybrid assistant: internal RAG first, optional Gemini Flash polish.
+ * Always returns a usable reply even when Gemini is off or fails.
+ */
+export async function generateAssistantReply(
+  message: string,
+  history: ChatMessage[] = [],
+): Promise<AssistantReply> {
+  const rag = generateRagReply(message, history);
+
+  // Skip Gemini for empty / greeting / thanks — save free-tier quota.
+  const query = normalize(message.trim());
+  if (
+    !message.trim() ||
+    isGreeting(query) ||
+    isThanks(query) ||
+    isHelp(query) ||
+    !isGeminiConfigured()
+  ) {
+    return rag;
+  }
+
+  const hits = retrieveChunks(message, 4);
+  const facts =
+    hits.length > 0
+      ? factsFromHits(hits)
+      : [
+          rag.reply,
+          "",
+          "Knowledge catalogue:",
+          ...KNOWLEDGE.map(
+            (entry) => `- ${entry.title}: ${entry.summary}`,
+          ),
+        ].join("\n");
+
+  const polished = await polishWithGemini({
+    userMessage: message.trim(),
+    history,
+    facts,
+    topicHints: topicHints(),
+  });
+
+  if (!polished) return rag;
+
+  return {
+    ...rag,
+    reply: polished,
+    voice: toCleanVoice(polished),
+    // Prefer spoken synthesis over the branded intro once we have a real answer.
+    voiceAudio: null,
+    source: "rag+gemini",
+  };
+}
+
 export function getAssistantBootstrap() {
+  const gemini = isGeminiConfigured();
   return {
     name: ASSISTANT_META.name,
     tagline: ASSISTANT_META.tagline,
@@ -217,6 +290,7 @@ export function getAssistantBootstrap() {
     voice: `Hi! I’m ${ASSISTANT_META.name}. Ask about courses, admissions, or campuses.`,
     voiceAudio: ASSISTANT_META.voiceIntroSrc,
     suggestions: [...QUICK_PROMPTS],
-    source: "internal-rag" as const,
+    source: gemini ? ("rag+gemini" as const) : ("internal-rag" as const),
+    llm: gemini ? "gemini" : "off",
   };
 }
