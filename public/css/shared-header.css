@@ -1,32 +1,766 @@
-/* Frosted, bevelled frame shared by every site page. */
-#header.adoro-header { --adoro-red:#c51f29; --adoro-ink:#17213a; --adoro-line:rgba(255,255,255,.7); position:relative; z-index:1000; width:100%; padding:clamp(10px,1.5vw,20px) 0 0; background:linear-gradient(180deg,rgba(234,241,251,.92),rgba(244,247,252,.35)); color:var(--adoro-ink); font-family:'Open Sans',Arial,sans-serif; text-align:left; }
-#header.adoro-header * { box-sizing:border-box; } #header.adoro-header a { text-decoration:none; }
-#header .adoro-header-container { width:min(1440px,100%); margin:0 auto; padding-inline:clamp(18px,4vw,64px); }
-#header .adoro-header-main { width:min(1440px,calc(100% - clamp(30px,8vw,128px))); display:grid; grid-template-columns:clamp(160px,19vw,282px) minmax(0,1fr) auto; align-items:center; gap:clamp(16px,2.5vw,44px); min-height:clamp(128px,11vw,164px); padding:clamp(12px,1.8vw,22px); border:1px solid var(--adoro-line); border-radius:28px; background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(238,245,255,.62)); box-shadow:inset 1px 1px rgba(255,255,255,.9),0 16px 34px rgba(32,52,88,.13); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
-#header .adoro-header-main > *, #header .adoro-header-nav > .adoro-header-container > * { min-width:0; }
-#header .adoro-header-brand { display:block; width:100%; border:1px solid rgba(255,255,255,.95); border-radius:18px; overflow:hidden; background:#fff; box-shadow:inset 1px 1px #fff,7px 7px 15px rgba(29,48,81,.13),-4px -4px 12px rgba(255,255,255,.8); } #header .adoro-header-brand img { display:block; width:100%; height:auto; }
-#header .adoro-header-name { container-type:inline-size; } #header .adoro-header-name a { display:block; max-width:100%; } #header .adoro-header-college { color:var(--adoro-ink); font:800 clamp(18px,2.5vw,44px)/1.08 'Open Sans',Arial,sans-serif; font-size:clamp(18px,5cqi,47px); letter-spacing:.025em; text-shadow:0 1px #fff; overflow-wrap:break-word; } #header .adoro-header-institute { margin-top:clamp(6px,.8vw,10px); color:#b71f31; font:700 clamp(10px,1vw,14px)/1.2 'Open Sans',Arial,sans-serif; font-size:clamp(10px,1.55cqi,14px); letter-spacing:.14em; text-transform:uppercase; overflow-wrap:break-word; }
-#header .adoro-header-contact { position:relative; z-index:1; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:2px; flex-shrink:0; min-width:138px; padding:13px 19px; border:1px solid rgba(255,255,255,.4); border-radius:999px; background:linear-gradient(135deg,#e02834 0%,#c51f29 55%,#9e1520 100%); box-shadow:inset 0 1px rgba(255,255,255,.38),0 10px 22px rgba(197,31,41,.28); color:#fff; font:800 13px/1.2 'Open Sans',Arial,sans-serif; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .28s ease; } #header .adoro-header-contact::before { content:''; position:absolute; inset:0; z-index:-2; border-radius:inherit; background:linear-gradient(125deg,#142038 0%,#8e131d 55%,#c51f29 100%); transform:scaleX(0); transform-origin:left center; transition:transform .42s cubic-bezier(.22,1,.36,1); } #header .adoro-header-contact::after { content:''; position:absolute; top:-20%; left:-60%; z-index:-1; width:48%; height:140%; background:linear-gradient(110deg,transparent 10%,rgba(255,255,255,.3) 50%,transparent 90%); transform:translateX(-120%) skewX(-20deg); transition:transform .65s cubic-bezier(.22,1,.36,1); pointer-events:none; } #header .adoro-header-contact span { font-size:10px; font-weight:700; letter-spacing:.12em; opacity:.88; } #header .adoro-header-contact b { display:inline-block; font-size:20px; line-height:.65; font-weight:400; transition:transform .28s cubic-bezier(.22,1,.36,1); } #header .adoro-header-contact:hover, #header .adoro-header-contact:focus-visible { color:#fff; transform:translateY(-2px); border-color:rgba(255,255,255,.5); box-shadow:inset 0 1px rgba(255,255,255,.44),0 14px 26px rgba(197,31,41,.36); } #header .adoro-header-contact:hover::before, #header .adoro-header-contact:focus-visible::before { transform:scaleX(1); } #header .adoro-header-contact:hover::after, #header .adoro-header-contact:focus-visible::after { transform:translateX(360%) skewX(-20deg); } #header .adoro-header-contact:hover b, #header .adoro-header-contact:focus-visible b { transform:translateX(4px); }
-#header .adoro-header-nav { width:min(1440px,calc(100% - clamp(30px,8vw,128px))); margin:12px auto 0; border:1px solid rgba(255,255,255,.72); border-radius:18px; background:rgba(255,255,255,.72); box-shadow:inset 0 1px rgba(255,255,255,.95),0 12px 28px rgba(31,51,85,.1); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); transition:box-shadow .3s ease,background-color .3s ease,border-radius .3s ease; } #header .adoro-header-nav>.adoro-header-container { display:grid; grid-template-columns:104px minmax(0,1fr) auto; align-items:center; min-height:60px; gap:24px; padding-inline:16px; } #header .adoro-header-brand-name { position:relative; display:inline-flex; align-items:center; min-width:0; color:var(--adoro-red); font:800 18px/1 'Open Sans',Arial,sans-serif; letter-spacing:.08em; transition:width .3s ease,padding .3s ease,background-color .3s ease,box-shadow .3s ease; } #header .adoro-header-brand-word { display:inline-block; transform-origin:left center; transition:color .3s ease,opacity .3s ease,transform .3s ease,letter-spacing .3s ease,text-shadow .3s ease; } #header .adoro-header-sticky-logo { position:absolute; width:0; height:0; opacity:0; object-fit:contain; transform:scale(.88); transition:width .3s ease,height .3s ease,opacity .25s ease,transform .3s ease; }
-#header .adoro-header-brand-caption { display:none; }
-#header .adoro-header-sticky-logo { max-width:100%; }
-#header .adoro-header-menu,#header .adoro-header-about ul { list-style:none; padding:0; margin:0; } #header .adoro-header-menu { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:4px; } #header .adoro-header-menu>li { margin:0; } #header .adoro-header-menu a,#header .adoro-header-about summary { display:block; padding:10px 11px; border:1px solid transparent; border-radius:10px; color:#25334d; font:700 11px/1.1 'Open Sans',Arial,sans-serif; letter-spacing:.065em; text-transform:uppercase; cursor:pointer; transition:background .2s,color .2s,box-shadow .2s; } #header .adoro-header-menu a:hover,#header .adoro-header-about summary:hover,#header .adoro-header-menu a[aria-current='page'] { border-color:rgba(255,255,255,.85); background:linear-gradient(135deg,#fff,#edf3fc); box-shadow:inset 1px 1px #fff,2px 3px 7px rgba(37,56,87,.12); color:var(--adoro-red); }
-#header .adoro-header-about { position:relative; } #header .adoro-header-about summary { list-style:none; } #header .adoro-header-about summary::-webkit-details-marker { display:none; } #header .adoro-header-about summary::after { content:'+'; margin-left:6px; color:var(--adoro-red); } #header .adoro-header-about ul { position:absolute; top:calc(100% + 8px); left:0; z-index:3; width:280px; padding:8px 12px; border:1px solid rgba(255,255,255,.76); border-radius:14px; background:rgba(250,253,255,.95); box-shadow:0 16px 32px rgba(27,43,73,.18); backdrop-filter:blur(16px); } #header .adoro-header-about ul a { padding:12px 8px; border-bottom:1px solid rgba(41,57,85,.1); font-size:11px; }
-#header .adoro-header-toggle { padding:10px 14px; border:1.5px solid rgba(197,31,41,.28); border-radius:999px; background:linear-gradient(135deg,#fff,#eef3fb); box-shadow:inset 1px 1px #fff,2px 3px 8px rgba(37,56,87,.12); color:var(--adoro-red); font:800 12px/1 'Open Sans',Arial,sans-serif; cursor:pointer; transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease; } #header .adoro-header-toggle:hover, #header .adoro-header-toggle:focus-visible { background:linear-gradient(135deg,#e02834,#c51f29); border-color:transparent; color:#fff; transform:translateY(-1px); } #header [hidden] { display:none!important; } #header a:focus-visible,#header summary:focus-visible,#header button:focus-visible { outline:3px solid #a91529; outline-offset:3px; } #header .adoro-header-nav.is-sticky { position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:1001; box-shadow:0 16px 30px rgba(28,44,75,.2); } #header .adoro-header-nav.is-sticky .adoro-header-brand-name { width:clamp(74px,8vw,102px); min-height:38px; padding:4px 6px; border:1px solid rgba(197,31,41,.18); border-radius:10px; background:rgba(255,255,255,.86); box-shadow:inset 0 1px rgba(255,255,255,.95),0 5px 12px rgba(197,31,41,.12); } #header .adoro-header-nav.is-sticky .adoro-header-brand-word { position:absolute; opacity:0; transform:scale(.82); } #header .adoro-header-nav.is-sticky .adoro-header-sticky-logo { position:relative; width:100%; height:auto; opacity:1; transform:scale(1); }
-/* Switch before navigation begins to wrap, then make the menu a full-width panel. */
-@media(max-width:1199px){ #header .adoro-header-main{grid-template-columns:clamp(132px,21vw,220px) minmax(0,1fr) auto;min-height:132px;gap:clamp(16px,2.5vw,30px);} #header .adoro-header-nav>.adoro-header-container{grid-template-columns:minmax(0,1fr) auto;gap:16px;} #header .adoro-header-toggle{justify-self:end;min-height:42px;} #header .adoro-header-menu{grid-column:1/-1;align-items:stretch;flex-direction:column;max-height:calc(100dvh - 120px);overflow-y:auto;padding:4px 0 12px;} #header .adoro-header-menu>li{width:100%;} #header .adoro-header-menu a,#header .adoro-header-about summary{padding:14px 12px;} #header .adoro-header-about ul{position:static;width:100%;box-shadow:none;} }
-@media(max-width:820px){ #header .adoro-header-main{grid-template-columns:120px minmax(0,1fr);gap:16px;min-height:0;padding:14px;border-radius:22px;} #header .adoro-header-contact{display:none;} #header .adoro-header-college{font-size:clamp(24px,5.8vw,42px);} #header .adoro-header-institute{margin-top:7px;font-size:9px;letter-spacing:.1em;} }
-@media(max-width:680px){ #header.adoro-header{padding-top:8px;} #header .adoro-header-container{padding-inline:15px;} #header .adoro-header-main{grid-template-columns:minmax(96px,30vw,132px) minmax(0,1fr);gap:12px;padding:10px;border-radius:18px;} #header .adoro-header-brand{border-radius:13px;} #header .adoro-header-college{font-size:clamp(18px,6.6vw,30px);line-height:1.04;letter-spacing:.025em;} #header .adoro-header-institute{margin-top:5px;font-size:clamp(7px,2vw,9px);letter-spacing:.065em;} #header .adoro-header-nav{width:calc(100% - 30px);margin-top:8px;border-radius:14px;} #header .adoro-header-nav>.adoro-header-container{min-height:52px;padding-inline:12px;} #header .adoro-header-menu a,#header .adoro-header-about summary{font-size:12px;} #header .adoro-header-nav.is-sticky{top:5px;} #header .adoro-header-nav.is-sticky .adoro-header-brand-name{width:clamp(68px,22vw,88px);min-height:34px;padding:4px 5px;} }
-@media(max-width:360px){ #header .adoro-header-main{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:8px;} #header .adoro-header-college{font-size:18px;} #header .adoro-header-institute{display:none;} #header .adoro-header-brand-name{font-size:16px;} #header .adoro-header-toggle{padding:9px 10px;} }
-/* Mobile and tablet navigation keeps the supplied logo beside the full brand name. */
-@media(max-width:1199px){ #header .adoro-header-brand-name{gap:clamp(7px,1.2vw,14px);max-width:100%;letter-spacing:.04em;} #header .adoro-header-brand-word{display:none;} #header .adoro-header-sticky-logo{position:relative;width:clamp(58px,10vw,96px);height:auto;opacity:1;transform:scale(1);flex:0 0 auto;} #header .adoro-header-brand-caption{display:inline-block;min-width:0;max-width:clamp(150px,34vw,420px);overflow:hidden;color:#bd202b;font:900 clamp(12px,2.2vw,28px)/.95 'Open Sans',Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase;white-space:normal;} #header .adoro-header-nav.is-sticky .adoro-header-brand-name{width:auto;min-width:0;} }
-@media(max-width:680px){ #header .adoro-header-nav.is-sticky .adoro-header-brand-name{width:auto;min-width:0;} #header .adoro-header-sticky-logo{width:clamp(58px,20vw,82px);} #header .adoro-header-brand-caption{max-width:clamp(116px,48vw,220px);font-size:clamp(10px,3.1vw,15px);line-height:.98;} }
-/* Keep the mobile/tablet brand lockup unchanged after the nav becomes sticky. */
-@media(max-width:1199px){ #header .adoro-header-nav.is-sticky{top:6px;width:calc(100% - clamp(20px,6vw,64px));border-radius:24px;background:rgba(248,251,255,.96);box-shadow:0 14px 28px rgba(28,44,75,.2);} #header .adoro-header-nav.is-sticky > .adoro-header-container{min-height:72px;padding-inline:clamp(12px,2.5vw,22px);} #header .adoro-header-nav.is-sticky .adoro-header-brand-name{width:auto;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;} #header .adoro-header-nav.is-sticky .adoro-header-toggle{min-height:46px;padding:11px 17px;border-color:rgba(197,31,41,.16);border-radius:16px;background:linear-gradient(135deg,#fff,#eef3fb);box-shadow:inset 1px 1px #fff,0 6px 14px rgba(37,56,87,.12);color:#bd202b;font-size:clamp(14px,1.8vw,18px);letter-spacing:.02em;} }
-@media(max-width:680px){ #header .adoro-header-nav.is-sticky{top:5px;width:calc(100% - 20px);border-radius:20px;} #header .adoro-header-nav.is-sticky > .adoro-header-container{min-height:64px;padding-inline:10px;} #header .adoro-header-nav.is-sticky .adoro-header-toggle{min-height:42px;padding:10px 13px;border-radius:14px;font-size:14px;} }
-@media(max-width:1199px){ #header .adoro-header-nav.is-sticky .adoro-header-sticky-logo{position:relative;width:clamp(58px,10vw,96px);height:auto;max-width:none;flex:0 0 auto;} }
-@media(max-width:680px){ #header .adoro-header-nav.is-sticky .adoro-header-sticky-logo{width:clamp(58px,20vw,82px);} }
-/* Compact layouts use one clear mobile lockup: brand left, menu right. */
-@media(max-width:1199px){ #header .adoro-header-main{display:none;} #header .adoro-header-brand-name{display:inline-flex;} }
-@media(max-width:680px){ #header .adoro-header-main{min-height:0;} }
-@media(prefers-reduced-motion:reduce){ #header .adoro-header-contact,#header .adoro-header-contact::before,#header .adoro-header-contact::after,#header .adoro-header-contact b,#header .adoro-header-toggle,#header .adoro-header-menu a,#header .adoro-header-about summary,#header .adoro-header-nav,#header .adoro-header-brand-name,#header .adoro-header-brand-word,#header .adoro-header-sticky-logo{transition:none;} }
+/**
+ * shared-header.css
+ * ----------------------------------------------------------------------------
+ * Site-wide Adoro header + sticky navigation. Linked from every page as:
+ *   <link rel="stylesheet" href="/css/shared-header.css">
+ *
+ * Keep this file in sync with:
+ *   - public/css/shared-header.css   (served by the app)
+ *   - _mirror/css/shared-header.css  (static HTML mirror)
+ *
+ * Companion script: /shared-header.js
+ *   - Toggles mobile menu via [hidden]
+ *   - Adds .is-sticky to .adoro-header-nav on scroll
+ *
+ * Markup contract (required structure):
+ *   <header id="header" class="adoro-header">
+ *     <div class="adoro-header-main"> … brand | name | contact … </div>
+ *     <nav class="adoro-header-nav">
+ *       <div class="adoro-header-container">
+ *         brand-name | menu | toggle
+ *       </div>
+ *     </nav>
+ *   </header>
+ *
+ * Visual intent: frosted, bevelled light panels over a soft blue wash; red
+ * contact pill mirrors the footer enquiry CTA motion language.
+ */
+
+/* ==========================================================================
+   1. Shell — tokens, page wash, and shared container
+   ========================================================================== */
+
+#header.adoro-header {
+  --adoro-red: #c51f29;
+  --adoro-ink: #17213a;
+  --adoro-line: rgba(255, 255, 255, 0.7);
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  padding: clamp(10px, 1.5vw, 20px) 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(234, 241, 251, 0.92),
+    rgba(244, 247, 252, 0.35)
+  );
+  color: var(--adoro-ink);
+  font-family: "Open Sans", Arial, sans-serif;
+  text-align: left;
+}
+
+#header.adoro-header * {
+  box-sizing: border-box;
+}
+
+#header.adoro-header a {
+  text-decoration: none;
+}
+
+#header .adoro-header-container {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding-inline: clamp(18px, 4vw, 64px);
+}
+
+/* ==========================================================================
+   2. Top bar — logo | college name | contact CTA (desktop)
+   ========================================================================== */
+
+#header .adoro-header-main {
+  width: min(1440px, calc(100% - clamp(30px, 8vw, 128px)));
+  display: grid;
+  grid-template-columns: clamp(160px, 19vw, 282px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 44px);
+  min-height: clamp(128px, 11vw, 164px);
+  padding: clamp(12px, 1.8vw, 22px);
+  border: 1px solid var(--adoro-line);
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(238, 245, 255, 0.62)
+  );
+  box-shadow:
+    inset 1px 1px rgba(255, 255, 255, 0.9),
+    0 16px 34px rgba(32, 52, 88, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+#header .adoro-header-main > *,
+#header .adoro-header-nav > .adoro-header-container > * {
+  min-width: 0;
+}
+
+#header .adoro-header-brand {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    inset 1px 1px #fff,
+    7px 7px 15px rgba(29, 48, 81, 0.13),
+    -4px -4px 12px rgba(255, 255, 255, 0.8);
+}
+
+#header .adoro-header-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Container queries size the college title to the name column width. */
+#header .adoro-header-name {
+  container-type: inline-size;
+}
+
+#header .adoro-header-name a {
+  display: block;
+  max-width: 100%;
+}
+
+#header .adoro-header-college {
+  color: var(--adoro-ink);
+  font: 800 clamp(18px, 2.5vw, 44px) / 1.08 "Open Sans", Arial, sans-serif;
+  font-size: clamp(18px, 5cqi, 47px);
+  letter-spacing: 0.025em;
+  text-shadow: 0 1px #fff;
+  overflow-wrap: break-word;
+}
+
+#header .adoro-header-institute {
+  margin-top: clamp(6px, 0.8vw, 10px);
+  color: #b71f31;
+  font: 700 clamp(10px, 1vw, 14px) / 1.2 "Open Sans", Arial, sans-serif;
+  font-size: clamp(10px, 1.55cqi, 14px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/*
+ * Contact pill: fill wipe (::before) + light streak (::after) on hover.
+ * Same motion language as .adoro-footer-enquiry in shared-footer.css.
+ */
+#header .adoro-header-contact {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex-shrink: 0;
+  min-width: 138px;
+  padding: 13px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e02834 0%, #c51f29 55%, #9e1520 100%);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.38),
+    0 10px 22px rgba(197, 31, 41, 0.28);
+  color: #fff;
+  font: 800 13px / 1.2 "Open Sans", Arial, sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+#header .adoro-header-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: linear-gradient(125deg, #142038 0%, #8e131d 55%, #c51f29 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#header .adoro-header-contact::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  z-index: -1;
+  width: 48%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 10%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 90%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+#header .adoro-header-contact span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.88;
+}
+
+#header .adoro-header-contact b {
+  display: inline-block;
+  font-size: 20px;
+  line-height: 0.65;
+  font-weight: 400;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#header .adoro-header-contact:hover,
+#header .adoro-header-contact:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.44),
+    0 14px 26px rgba(197, 31, 41, 0.36);
+}
+
+#header .adoro-header-contact:hover::before,
+#header .adoro-header-contact:focus-visible::before {
+  transform: scaleX(1);
+}
+
+#header .adoro-header-contact:hover::after,
+#header .adoro-header-contact:focus-visible::after {
+  transform: translateX(360%) skewX(-20deg);
+}
+
+#header .adoro-header-contact:hover b,
+#header .adoro-header-contact:focus-visible b {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   3. Navigation bar — brand wordmark, menu, About dropdown, toggle
+   ========================================================================== */
+
+#header .adoro-header-nav {
+  width: min(1440px, calc(100% - clamp(30px, 8vw, 128px)));
+  margin: 12px auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.95),
+    0 12px 28px rgba(31, 51, 85, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-radius 0.3s ease;
+}
+
+#header .adoro-header-nav > .adoro-header-container {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 60px;
+  gap: 24px;
+  padding-inline: 16px;
+}
+
+/* Desktop: text wordmark. Sticky desktop: swaps to compact logo. */
+#header .adoro-header-brand-name {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--adoro-red);
+  font: 800 18px / 1 "Open Sans", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#header .adoro-header-brand-word {
+  display: inline-block;
+  transform-origin: left center;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    letter-spacing 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Hidden until sticky (desktop) or until tablet/mobile lockup. */
+#header .adoro-header-sticky-logo {
+  position: absolute;
+  width: 0;
+  height: 0;
+  max-width: 100%;
+  opacity: 0;
+  object-fit: contain;
+  transform: scale(0.88);
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    opacity 0.25s ease,
+    transform 0.3s ease;
+}
+
+/* Mobile/tablet full college caption — shown only below 1200px. */
+#header .adoro-header-brand-caption {
+  display: none;
+}
+
+#header .adoro-header-menu,
+#header .adoro-header-about ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#header .adoro-header-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#header .adoro-header-menu > li {
+  margin: 0;
+}
+
+#header .adoro-header-menu a,
+#header .adoro-header-about summary {
+  display: block;
+  padding: 10px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #25334d;
+  font: 700 11px / 1.1 "Open Sans", Arial, sans-serif;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+#header .adoro-header-menu a:hover,
+#header .adoro-header-about summary:hover,
+#header .adoro-header-menu a[aria-current="page"] {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #fff, #edf3fc);
+  box-shadow: inset 1px 1px #fff, 2px 3px 7px rgba(37, 56, 87, 0.12);
+  color: var(--adoro-red);
+}
+
+#header .adoro-header-about {
+  position: relative;
+}
+
+#header .adoro-header-about summary {
+  list-style: none;
+}
+
+#header .adoro-header-about summary::-webkit-details-marker {
+  display: none;
+}
+
+#header .adoro-header-about summary::after {
+  content: "+";
+  margin-left: 6px;
+  color: var(--adoro-red);
+}
+
+#header .adoro-header-about ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 3;
+  width: 280px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 14px;
+  background: rgba(250, 253, 255, 0.95);
+  box-shadow: 0 16px 32px rgba(27, 43, 73, 0.18);
+  backdrop-filter: blur(16px);
+}
+
+#header .adoro-header-about ul a {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(41, 57, 85, 0.1);
+  font-size: 11px;
+}
+
+#header .adoro-header-toggle {
+  padding: 10px 14px;
+  border: 1.5px solid rgba(197, 31, 41, 0.28);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff, #eef3fb);
+  box-shadow: inset 1px 1px #fff, 2px 3px 8px rgba(37, 56, 87, 0.12);
+  color: var(--adoro-red);
+  font: 800 12px / 1 "Open Sans", Arial, sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+#header .adoro-header-toggle:hover,
+#header .adoro-header-toggle:focus-visible {
+  background: linear-gradient(135deg, #e02834, #c51f29);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+#header [hidden] {
+  display: none !important;
+}
+
+#header a:focus-visible,
+#header summary:focus-visible,
+#header button:focus-visible {
+  outline: 3px solid #a91529;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   4. Sticky nav (desktop) — compact logo replaces wordmark
+   ========================================================================== */
+
+#header .adoro-header-nav.is-sticky {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  box-shadow: 0 16px 30px rgba(28, 44, 75, 0.2);
+}
+
+#header .adoro-header-nav.is-sticky .adoro-header-brand-name {
+  width: clamp(74px, 8vw, 102px);
+  min-height: 38px;
+  padding: 4px 6px;
+  border: 1px solid rgba(197, 31, 41, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.95),
+    0 5px 12px rgba(197, 31, 41, 0.12);
+}
+
+#header .adoro-header-nav.is-sticky .adoro-header-brand-word {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.82);
+}
+
+#header .adoro-header-nav.is-sticky .adoro-header-sticky-logo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   5. Tablet / mobile (≤1199px)
+   Hide the desktop top bar; nav becomes brand lockup + menu panel.
+   ========================================================================== */
+
+@media (max-width: 1199px) {
+  /* Top bar is unused on compact layouts — brand lives in the nav. */
+  #header .adoro-header-main {
+    display: none;
+  }
+
+  #header .adoro-header-nav > .adoro-header-container {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+
+  #header .adoro-header-toggle {
+    justify-self: end;
+    min-height: 42px;
+  }
+
+  /* Open menu fills the row under brand + toggle. */
+  #header .adoro-header-menu {
+    grid-column: 1 / -1;
+    align-items: stretch;
+    flex-direction: column;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 4px 0 12px;
+  }
+
+  #header .adoro-header-menu > li {
+    width: 100%;
+  }
+
+  #header .adoro-header-menu a,
+  #header .adoro-header-about summary {
+    padding: 14px 12px;
+  }
+
+  #header .adoro-header-about ul {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  /* Lockup: logo + college caption (not the short ADORO word). */
+  #header .adoro-header-brand-name {
+    display: inline-flex;
+    gap: clamp(7px, 1.2vw, 14px);
+    max-width: 100%;
+    letter-spacing: 0.04em;
+  }
+
+  #header .adoro-header-brand-word {
+    display: none;
+  }
+
+  #header .adoro-header-sticky-logo {
+    position: relative;
+    width: clamp(58px, 10vw, 96px);
+    height: auto;
+    opacity: 1;
+    transform: scale(1);
+    flex: 0 0 auto;
+  }
+
+  #header .adoro-header-brand-caption {
+    display: inline-block;
+    min-width: 0;
+    max-width: clamp(150px, 34vw, 420px);
+    overflow: hidden;
+    color: #bd202b;
+    font: 900 clamp(12px, 2.2vw, 28px) / 0.95 "Open Sans", Arial, sans-serif;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: normal;
+  }
+
+  /* Sticky on tablet keeps the same lockup — no compact logo swap. */
+  #header .adoro-header-nav.is-sticky {
+    top: 6px;
+    width: calc(100% - clamp(20px, 6vw, 64px));
+    border-radius: 24px;
+    background: rgba(248, 251, 255, 0.96);
+    box-shadow: 0 14px 28px rgba(28, 44, 75, 0.2);
+  }
+
+  #header .adoro-header-nav.is-sticky > .adoro-header-container {
+    min-height: 72px;
+    padding-inline: clamp(12px, 2.5vw, 22px);
+  }
+
+  #header .adoro-header-nav.is-sticky .adoro-header-brand-name {
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #header .adoro-header-nav.is-sticky .adoro-header-sticky-logo {
+    position: relative;
+    width: clamp(58px, 10vw, 96px);
+    height: auto;
+    max-width: none;
+    flex: 0 0 auto;
+  }
+
+  #header .adoro-header-nav.is-sticky .adoro-header-toggle {
+    min-height: 46px;
+    padding: 11px 17px;
+    border-color: rgba(197, 31, 41, 0.16);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff, #eef3fb);
+    box-shadow:
+      inset 1px 1px #fff,
+      0 6px 14px rgba(37, 56, 87, 0.12);
+    color: #bd202b;
+    font-size: clamp(14px, 1.8vw, 18px);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Legacy mid breakpoints kept for any residual main-bar sizing if shown. */
+@media (max-width: 820px) {
+  #header .adoro-header-main {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    min-height: 0;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  #header .adoro-header-contact {
+    display: none;
+  }
+
+  #header .adoro-header-college {
+    font-size: clamp(24px, 5.8vw, 42px);
+  }
+
+  #header .adoro-header-institute {
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ==========================================================================
+   6. Phone (≤680px) and tiny (≤360px)
+   ========================================================================== */
+
+@media (max-width: 680px) {
+  #header.adoro-header {
+    padding-top: 8px;
+  }
+
+  #header .adoro-header-container {
+    padding-inline: 15px;
+  }
+
+  #header .adoro-header-main {
+    grid-template-columns: clamp(96px, 30vw, 132px) minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  #header .adoro-header-brand {
+    border-radius: 13px;
+  }
+
+  #header .adoro-header-college {
+    font-size: clamp(18px, 6.6vw, 30px);
+    line-height: 1.04;
+    letter-spacing: 0.025em;
+  }
+
+  #header .adoro-header-institute {
+    margin-top: 5px;
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: 0.065em;
+  }
+
+  #header .adoro-header-nav {
+    width: calc(100% - 30px);
+    margin-top: 8px;
+    border-radius: 14px;
+  }
+
+  #header .adoro-header-nav > .adoro-header-container {
+    min-height: 52px;
+    padding-inline: 12px;
+  }
+
+  #header .adoro-header-menu a,
+  #header .adoro-header-about summary {
+    font-size: 12px;
+  }
+
+  #header .adoro-header-sticky-logo {
+    width: clamp(58px, 20vw, 82px);
+  }
+
+  #header .adoro-header-brand-caption {
+    max-width: clamp(116px, 48vw, 220px);
+    font-size: clamp(10px, 3.1vw, 15px);
+    line-height: 0.98;
+  }
+
+  #header .adoro-header-nav.is-sticky {
+    top: 5px;
+    width: calc(100% - 20px);
+    border-radius: 20px;
+  }
+
+  #header .adoro-header-nav.is-sticky > .adoro-header-container {
+    min-height: 64px;
+    padding-inline: 10px;
+  }
+
+  /* Keep tablet sticky lockup (no compact logo frame) on phones. */
+  #header .adoro-header-nav.is-sticky .adoro-header-brand-name {
+    width: auto;
+    min-width: 0;
+  }
+
+  #header .adoro-header-nav.is-sticky .adoro-header-sticky-logo {
+    width: clamp(58px, 20vw, 82px);
+  }
+
+  #header .adoro-header-nav.is-sticky .adoro-header-toggle {
+    min-height: 42px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  #header .adoro-header-main {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px;
+  }
+
+  #header .adoro-header-college {
+    font-size: 18px;
+  }
+
+  #header .adoro-header-institute {
+    display: none;
+  }
+
+  #header .adoro-header-brand-name {
+    font-size: 16px;
+  }
+
+  #header .adoro-header-toggle {
+    padding: 9px 10px;
+  }
+}
+
+/* ==========================================================================
+   7. Accessibility — respect reduced-motion preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  #header .adoro-header-contact,
+  #header .adoro-header-contact::before,
+  #header .adoro-header-contact::after,
+  #header .adoro-header-contact b,
+  #header .adoro-header-toggle,
+  #header .adoro-header-menu a,
+  #header .adoro-header-about summary,
+  #header .adoro-header-nav,
+  #header .adoro-header-brand-name,
+  #header .adoro-header-brand-word,
+  #header .adoro-header-sticky-logo {
+    transition: none;
+  }
+}
