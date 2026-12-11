@@ -1,0 +1,22 @@
+{
+  "name": "Adoro College of Multimedia",
+  "short_name": "Adoro College",
+  "start_url": "/offer/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ed2028",
+  "icons": [
+    {
+      "src": "/offer/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/offer/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
