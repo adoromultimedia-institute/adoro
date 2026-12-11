@@ -23,6 +23,7 @@ Every mirrored page loads an **Adoro AI** widget (bottom-right):
 
 - Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — works with no API key (free forever)
 - Optional **Gemini Flash** polish when `GEMINI_API_KEY` is set (see `.env.example`); fails soft back to RAG
+- Multilingual UI + replies: **English / Tamil / Hindi / Malayalam / Telugu / Kannada**, plus **Auto** voice/text language detection (mic + TTS follow the detected language)
 - Browser voice: branded intro MP3 + Web Speech TTS/STT with barge-in
 
 ```bash

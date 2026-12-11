@@ -12,11 +12,16 @@
  */
 
 import { ASSISTANT_META } from "./knowledge";
+import {
+  isAssistantLang,
+  LANG_META,
+  type AssistantLang,
+} from "./i18n";
 import type { ChatMessage } from "./types";
 
 const DEFAULT_MODEL = "gemini-3.8-flash";
-const REQUEST_TIMEOUT_MS = 12_000;
-const MAX_OUTPUT_CHARS = 1200;
+const REQUEST_TIMEOUT_MS = 20_000;
+const MAX_OUTPUT_CHARS = 1600;
 
 export type GeminiConfig = {
   apiKey: string;
@@ -50,6 +55,18 @@ export type GeminiPolishInput = {
   facts: string;
   /** Short list of allowed topics when facts are thin. */
   topicHints: string[];
+  /** Reply language for the visitor. */
+  lang?: AssistantLang;
+  /**
+   * When true, detect the visitor language (including romanized Indian speech)
+   * and return JSON { lang, reply }.
+   */
+  autoDetectLang?: boolean;
+};
+
+export type GeminiPolishResult = {
+  text: string;
+  lang?: AssistantLang;
 };
 
 /**
@@ -58,18 +75,35 @@ export type GeminiPolishInput = {
  */
 export async function polishWithGemini(
   input: GeminiPolishInput,
-): Promise<string | null> {
+): Promise<GeminiPolishResult | null> {
   const config = getGeminiConfig();
   if (!config) return null;
+
+  const lang = input.lang || "en";
+  const langName = LANG_META[lang].geminiName;
+  const auto = Boolean(input.autoDetectLang);
 
   const system = [
     `You are ${ASSISTANT_META.name}, the voice guide for ${ASSISTANT_META.institute}.`,
     "Answer ONLY using the FACTS block below. Do not invent fees, dates, campuses, or offers.",
     "If FACTS do not cover the question, say you are not sure and suggest enquiry, courses, or calling admissions.",
     "Be warm, clear, and concise (3–8 short sentences or a short bullet list).",
-    "Do not use markdown headings or code fences. Plain text only.",
+    "Always finish complete sentences — never cut off mid-word.",
     "Never mention Google, Gemini, or that you are an AI model unless asked.",
-  ].join(" ");
+    "Keep place names, phone numbers, emails, course product names, and URLs in their original Latin script when useful.",
+    auto
+      ? [
+          "Detect the visitor's language from the question (native script OR romanized Tamil/Hindi/Malayalam/Telugu/Kannada/English).",
+          'Respond with JSON only, no markdown: {"lang":"en"|"ta"|"hi"|"ml"|"te"|"kn","reply":"..."}',
+          "The reply field must be entirely in the detected language.",
+        ].join(" ")
+      : [
+          "Do not use markdown headings or code fences. Plain text only.",
+          `Write the entire reply in ${langName}.`,
+        ].join(" "),
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const factsBlock =
     input.facts.trim() ||
@@ -94,50 +128,106 @@ export async function polishWithGemini(
   };
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(config.model)}:generateContent`;
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: system }],
+    },
+    contents: [...historyTurns, userTurn],
+    generationConfig: {
+      temperature: 0.35,
+      maxOutputTokens: 1024,
+      // Flash 3.x can spend the budget on "thinking" and truncate the
+      // visible reply — keep thinking off for short help-desk answers.
+      thinkingConfig: {
+        thinkingBudget: 0,
+      },
+      ...(auto
+        ? {
+            responseMimeType: "application/json",
+          }
+        : {}),
+    },
+  };
 
   try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": config.apiKey,
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: system }],
+    // One retry helps with free-tier 503 / transient overload.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": config.apiKey,
         },
-        contents: [...historyTurns, userTurn],
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 512,
-          // Prefer short, stable replies for a college help desk.
-        },
-      }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
 
-    if (!response.ok) {
-      // Quota / model / auth failures → silent RAG fallback.
-      return null;
+      if (!response.ok) {
+        const errBody = await response.text().catch(() => "");
+        console.warn(
+          `[adoro-gemini] HTTP ${response.status} model=${config.model} attempt=${attempt + 1}`,
+          errBody.slice(0, 400),
+        );
+        if (
+          attempt === 0 &&
+          (response.status === 503 || response.status === 429)
+        ) {
+          await new Promise((resolve) => setTimeout(resolve, 600));
+          continue;
+        }
+        return null;
+      }
+
+      const data = (await response.json()) as {
+        candidates?: Array<{
+          content?: { parts?: Array<{ text?: string }> };
+          finishReason?: string;
+        }>;
+      };
+
+      const candidate = data.candidates?.[0];
+      const text = candidate?.content?.parts
+        ?.map((part) => part.text || "")
+        .join("")
+        .trim();
+
+      if (!text) return null;
+
+      // Incomplete generations (cut mid-word) → prefer deterministic RAG.
+      const finish = candidate?.finishReason || "";
+      if (finish === "MAX_TOKENS" && !/[.!?)]\s*$/.test(text) && !auto) {
+        return null;
+      }
+
+      if (auto) {
+        try {
+          const parsed = JSON.parse(text) as {
+            lang?: string;
+            reply?: string;
+          };
+          const reply = String(parsed.reply || "").trim();
+          if (!reply) return null;
+          const clipped =
+            reply.length > MAX_OUTPUT_CHARS
+              ? `${reply.slice(0, MAX_OUTPUT_CHARS).trim()}…`
+              : reply;
+          return {
+            text: clipped,
+            lang: isAssistantLang(parsed.lang) ? parsed.lang : undefined,
+          };
+        } catch {
+          // Fall through: treat as plain text if model ignored JSON.
+        }
+      }
+
+      const clipped =
+        text.length > MAX_OUTPUT_CHARS
+          ? `${text.slice(0, MAX_OUTPUT_CHARS).trim()}…`
+          : text;
+      return { text: clipped };
     }
 
-    const data = (await response.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-        finishReason?: string;
-      }>;
-    };
-
-    const text = data.candidates?.[0]?.content?.parts
-      ?.map((part) => part.text || "")
-      .join("")
-      .trim();
-
-    if (!text) return null;
-
-    return text.length > MAX_OUTPUT_CHARS
-      ? `${text.slice(0, MAX_OUTPUT_CHARS).trim()}…`
-      : text;
+    return null;
   } catch {
     return null;
   }

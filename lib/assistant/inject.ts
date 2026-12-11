@@ -1,13 +1,13 @@
 const SITE_FLOAT_ASSETS = `
-<link rel="stylesheet" href="/ai-assistant/assistant.css?v=adoro7">
-<link rel="stylesheet" href="/floating-contact/floating-contact.css?v=adoro7">
-<script src="/ai-assistant/assistant.js?v=adoro7" defer></script>
-<script src="/floating-contact/floating-contact.js?v=adoro7" defer></script>
+<link rel="stylesheet" href="/ai-assistant/assistant.css?v=adoro12">
+<link rel="stylesheet" href="/floating-contact/floating-contact.css?v=adoro12">
+<script src="/ai-assistant/assistant.js?v=adoro12" defer></script>
+<script src="/floating-contact/floating-contact.js?v=adoro12" defer></script>
 `;
 
 const CONTACT_ASSETS = `
-<link rel="stylesheet" href="/floating-contact/floating-contact.css?v=adoro7">
-<script src="/floating-contact/floating-contact.js?v=adoro7" defer></script>
+<link rel="stylesheet" href="/floating-contact/floating-contact.css?v=adoro12">
+<script src="/floating-contact/floating-contact.js?v=adoro12" defer></script>
 `;
 
 function appendBeforeBodyClose(html: string, assets: string): string {
@@ -28,8 +28,8 @@ export function injectAssistant(html: string): string {
     return appendBeforeBodyClose(
       html,
       `
-<link rel="stylesheet" href="/ai-assistant/assistant.css?v=adoro7">
-<script src="/ai-assistant/assistant.js?v=adoro7" defer></script>
+<link rel="stylesheet" href="/ai-assistant/assistant.css?v=adoro12">
+<script src="/ai-assistant/assistant.js?v=adoro12" defer></script>
 `,
     );
   }

@@ -154,6 +154,32 @@
   gap: 6px;
 }
 
+.adoro-ai-lang {
+  max-width: 118px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 700 11px/1 var(--adoro-ai-font);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.adoro-ai-lang:hover,
+.adoro-ai-lang:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+}
+
+.adoro-ai-lang option {
+  color: #142038;
+  background: #fff;
+}
+
 .adoro-ai-icon-btn {
   width: 34px;
   height: 34px;

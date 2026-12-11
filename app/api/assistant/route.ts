@@ -4,8 +4,10 @@ import {
   type ChatMessage,
 } from "@/lib/assistant/engine";
 
-export async function GET() {
-  return Response.json(getAssistantBootstrap(), {
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const langParam = url.searchParams.get("lang");
+  return Response.json(getAssistantBootstrap(langParam), {
     headers: {
       "Cache-Control": "public, max-age=60",
     },
@@ -22,6 +24,7 @@ export async function POST(request: Request) {
 
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
   const message = typeof record.message === "string" ? record.message : "";
+  const lang = record.lang;
   const historyRaw = Array.isArray(record.history) ? record.history : [];
   const history: ChatMessage[] = historyRaw
     .filter((item): item is ChatMessage => {
@@ -39,6 +42,6 @@ export async function POST(request: Request) {
     return Response.json({ error: "Message is too long" }, { status: 400 });
   }
 
-  const result = await generateAssistantReply(message, history);
+  const result = await generateAssistantReply(message, history, { lang });
   return Response.json(result);
 }
