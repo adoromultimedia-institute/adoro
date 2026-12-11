@@ -19,12 +19,22 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Adoro AI (chat + voice)
 
-Every mirrored page loads an **Adoro AI** widget (bottom-right):
+Every mirrored page loads an **Adoro AI** widget (bottom-left chat) and a separate **Voice Agent** launcher (bottom-right):
 
 - Internal **RAG** over chunked Adoro knowledge (`/api/assistant`) — works with no API key (free forever)
 - Optional **Gemini Flash** polish when `GEMINI_API_KEY` is set (see `.env.example`); fails soft back to RAG
 - Multilingual UI + replies: **English / Tamil / Hindi / Malayalam / Telugu / Kannada**, plus **Auto** voice/text language detection (mic + TTS follow the detected language)
 - Browser voice: branded intro MP3 + Web Speech TTS/STT with barge-in
+
+### AI Voice Agent add-on (separate)
+
+Full-page hands-free agent for **Adoro College of Multimedia**:
+
+- Open [http://localhost:3000/ai-voice-agent](http://localhost:3000/ai-voice-agent)
+- API: `/api/voice-agent` (turn) + `/api/voice-agent/speak` (Google TTS only)
+- Brain: same RAG + Gemini Flash grounding as the chat widget
+- Voice out: **Google Gemini TTS** (`GEMINI_TTS_MODEL`, default `gemini-2.5-flash-preview-tts`, voice `Kore`) when the API key is set; otherwise browser Google voices
+- Call loop: listen → answer → speak → listen again (say “stop” to end)
 
 ```bash
 cp .env.example .env.local

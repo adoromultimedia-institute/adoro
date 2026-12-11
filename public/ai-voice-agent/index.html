@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adoro Voice Agent · Adoro Multimedia</title>
+    <meta
+      name="description"
+      content="Speak with Adoro College of Multimedia — Google-powered AI Voice Agent for courses, admissions, and campuses."
+    />
+    <meta name="theme-color" content="#E31E24" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/ai-voice-agent/brand/favicon.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/ai-voice-agent/brand/favicon-32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/ai-voice-agent/brand/apple-touch-icon.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/ai-voice-agent/agent.css?v=va3" />
+  </head>
+  <body class="va-body">
+    <!-- 3D brand world -->
+    <div class="va-world" id="va-world" aria-hidden="true">
+      <div class="va-world-depth">
+        <div class="va-plane va-plane--a"></div>
+        <div class="va-plane va-plane--b"></div>
+        <div class="va-plane va-plane--c"></div>
+        <div class="va-plane va-plane--d"></div>
+        <div class="va-grid-floor"></div>
+        <div class="va-orbits">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <header class="va-top">
+      <a class="va-brand" href="/" aria-label="Adoro Multimedia home">
+        <img
+          class="va-logo"
+          src="/ai-voice-agent/brand/adoro-logo.jpg"
+          width="220"
+          height="111"
+          alt="Adoro Multimedia"
+        />
+      </a>
+      <div class="va-top-actions">
+        <label class="va-lang-wrap">
+          <span class="va-sr">Language</span>
+          <select id="va-lang" aria-label="Language"></select>
+        </label>
+        <a class="va-link" href="/enquiry.php">Enquiry</a>
+        <a class="va-link va-link--ghost" href="/">College site</a>
+      </div>
+    </header>
+
+    <main class="va-hero">
+      <div class="va-hero-brand" data-tilt>
+        <img
+          class="va-hero-logo"
+          src="/ai-voice-agent/brand/adoro-logo.jpg"
+          width="520"
+          height="262"
+          alt="Adoro Multimedia"
+        />
+        <div class="va-hero-logo-shadow" aria-hidden="true"></div>
+      </div>
+
+      <p class="va-kicker">AI Voice Agent · Google Gemini</p>
+      <h1 class="va-title">
+        Talk to <span>Adoro</span>
+      </h1>
+      <p class="va-lede" id="va-lede">
+        Hands-free voice guide for courses, admissions, and campuses.
+      </p>
+
+      <div class="va-console" data-tilt>
+        <canvas id="va-wave" class="va-wave" width="640" height="120" aria-hidden="true"></canvas>
+        <button
+          type="button"
+          id="va-orb"
+          class="va-orb"
+          aria-pressed="false"
+          aria-label="Start voice call"
+        >
+          <span class="va-orb-glow" aria-hidden="true"></span>
+          <span class="va-orb-ring" aria-hidden="true"></span>
+          <span class="va-orb-ring va-orb-ring--delay" aria-hidden="true"></span>
+          <span class="va-orb-core" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none">
+              <path
+                d="M12 3a3.5 3.5 0 0 0-3.5 3.5v5a3.5 3.5 0 1 0 7 0v-5A3.5 3.5 0 0 0 12 3Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="M6.5 12.5a5.5 5.5 0 0 0 11 0M12 18v3"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <p class="va-status" id="va-status" role="status">Ready when you are</p>
+      <p class="va-hint" id="va-hint">
+        Tap Start call. After each answer, the agent listens again.
+      </p>
+
+      <div class="va-controls">
+        <button type="button" id="va-start" class="va-btn">
+          Start call
+        </button>
+        <button type="button" id="va-end" class="va-btn va-btn--quiet" disabled>
+          End call
+        </button>
+        <button type="button" id="va-mute-tts" class="va-btn va-btn--quiet">
+          Mute replies
+        </button>
+      </div>
+    </main>
+
+    <section class="va-panel" aria-label="Conversation">
+      <div class="va-transcript">
+        <div class="va-transcript-head">
+          <h2>Live transcript</h2>
+          <span id="va-tts-badge" class="va-badge">Voice · checking…</span>
+        </div>
+        <div id="va-log" class="va-log"></div>
+        <form id="va-form" class="va-form" autocomplete="off">
+          <input
+            id="va-input"
+            type="text"
+            maxlength="2000"
+            placeholder="Type instead of speaking…"
+          />
+          <button type="submit" class="va-btn">Send</button>
+        </form>
+      </div>
+      <nav class="va-quick" id="va-quick" aria-label="Suggested questions"></nav>
+    </section>
+
+    <footer class="va-foot">
+      <img
+        class="va-foot-logo"
+        src="/ai-voice-agent/brand/adoro-logo.jpg"
+        width="140"
+        height="70"
+        alt=""
+      />
+      <span
+        >Adoro College of Multimedia · Coimbatore &amp; Bangalore ·
+        0422-4370439</span
+      >
+      <a href="/contact.php">Contact</a>
+    </footer>
+
+    <script src="/ai-voice-agent/agent.js?v=va3" defer></script>
+  </body>
+</html>
